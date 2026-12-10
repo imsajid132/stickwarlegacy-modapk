@@ -86,6 +86,15 @@ const { pros, cons } = Astro.props;
     color: var(--red);
   }
 
+  /* --red also fills the red badge, where white lettering sits on top, so
+     the token itself has to stay dark. Here the colour IS the text, and on
+     the dark page it sits too close to the card behind it to read, so these
+     two places take a lighter shade. The green already reads, and keeps its. */
+  :global(:root[data-theme='dark']) .pc__col--con h3,
+  :global(:root[data-theme='dark']) .pc__col--con svg {
+    color: var(--red-lt);
+  }
+
   ul {
     list-style: none;
     margin: 0;

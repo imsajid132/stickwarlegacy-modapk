@@ -7,6 +7,11 @@ interface Props {
   caption?: string;
 }
 const { head, rows, rowHeaders = false, caption } = Astro.props;
+
+/* On phones each cell is labelled with its column name. A two-column spec
+   table is the exception: there the row header already names the value, so
+   a label would just repeat it ("File name / Details / ..."). */
+const cellLabels = !(rowHeaders && head.length <= 2);
 ---
 
 <div class="scroller">
@@ -23,7 +28,7 @@ const { head, rows, rowHeaders = false, caption } = Astro.props;
               rowHeaders && i === 0 ? (
                 <th scope="row">{cell}</th>
               ) : (
-                <td>{cell}</td>
+                <td data-label={cellLabels ? head[i] : undefined}>{cell}</td>
               )
             )}
           </tr>
@@ -70,7 +75,7 @@ const { head, rows, rowHeaders = false, caption } = Astro.props;
   }
 
   thead th {
-    background: var(--ink-900);
+    background: var(--head-bg);
     color: var(--gold);
     font-family: var(--font-head);
     font-size: 0.95rem;
@@ -100,5 +105,46 @@ const { head, rows, rowHeaders = false, caption } = Astro.props;
   tbody tr:hover th,
   tbody tr:hover td {
     background: color-mix(in srgb, var(--sky) 4%, transparent);
+  }
+  /* Phones: a 440px-wide table meant sideways scrolling on a 375px screen,
+     and most of our readers are on phones. Below 620px each row becomes its
+     own card and every cell carries its column name, so nothing is cut off
+     and there is nothing to scroll sideways. The head row is dropped because
+     those same names now sit on each cell. */
+  @media (max-width: 620px) {
+    .scroller { overflow-x: visible; }
+    table { min-width: 0; }
+    thead { display: none; }
+
+    tbody tr { display: block; border-bottom: var(--out); }
+    tbody tr:last-child { border-bottom: 0; }
+
+    tbody th,
+    tbody td {
+      display: block;
+      padding: 0.3rem 0.9rem;
+      border-bottom: 0;
+    }
+
+    tbody th[scope='row'] {
+      padding-top: 0.85rem;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      white-space: normal;
+    }
+
+    tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.1rem;
+      color: var(--text-faint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody td:last-child { padding-bottom: 0.85rem; }
   }
 </style>

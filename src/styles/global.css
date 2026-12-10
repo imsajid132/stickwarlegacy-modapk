@@ -29,6 +29,11 @@
   --gold-dk:    #d99400;
   --gold-deep:  #8a5c00;
   --gold-tint:  #fff4d6;
+  --warn-tint:  #ffe9e7;
+  /* Table heads are a dark bar with gold lettering in BOTH themes, the
+     way a game menu is drawn. --ink-900 flips to a light cream in dark
+     mode, so a head built on it turned gold-on-cream and vanished. */
+  --head-bg:    #141414;
   --grass:      #7cb342;
   --grass-dk:   #5d8f2f;
   --ink-900:    #141414;
@@ -121,12 +126,15 @@
 
   --text:        #f1eee8;
   --text-muted:  #bdb7ac;
-  --text-faint:  #8f897f;
+  --text-faint:  #948e84;  /* lifted a touch: the old value fell just under 4.5:1
+                             on the gold and sky tints, where the smallest copy sits. */
 
   /* Tints are washes behind copy, so they go dark too. */
   --sky-tint:  #17262e;
   --gold-tint: #2b2413;
+  --warn-tint: #2e1a18;
   --sky-deep:  #9fd9f2;
+  --red-lt:    #ff8a7e;
 
   --link:   var(--sky-lt);
   --btn-bg: var(--bg-raised);
@@ -511,7 +519,7 @@ code {
   font-weight: 500;
 }
 
-.callout--warn { background: #ffe9e7; }
+.callout--warn { background: var(--warn-tint); }
 .callout strong { color: inherit; font-weight: 800; }
 
 .callouts { display: grid; gap: 0.7rem; margin-top: 0.7rem; max-width: 76ch; }
