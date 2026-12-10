@@ -1,0 +1,58 @@
+Privacy Policy
+This Privacy Policy explains what information [Site Name] (
+[yoursite.com]
+) collects, how we
+use it and the choices you have. By using this site, you agree to this policy.
+Information we collect
+Contact form data:
+ your name, email and message when you write to us.
+Usage data:
+ pages visited, device type, browser, country and referral source, collected
+by
+[Google Analytics]
+.
+Cookies:
+ small files that remember your preferences and help us measure traffic and
+show ads.
+We do not ask you to create an account. We do not collect payment details.
+How we use your information
+To reply to your messages and fix reported problems.
+To understand which pages and files people use, so we can improve the site.
+To show ads that keep the site free.
+Google AdSense and advertising cookies
+Third-party vendors, including Google, use cookies to serve ads based on your earlier visits
+to this site and other websites. Google's use of advertising cookies lets it and its partners
+serve ads based on your visits to this and other sites.
+You can opt out of personalized advertising in Google's
+[Ads Settings]
+ page. You can also
+opt out of some third-party vendors' cookies at
+[www.aboutads.info]
+.
+Cookie choices
+You can block or delete cookies in your browser settings. Some parts of the site may not
+work as expected without them.
+Data sharing
+We do not sell your personal information. We share data only with the services that run this
+site (analytics, ads and hosting) or when the law requires it.
+Data retention
+We keep contact messages for
+[12 months]
+ and then delete them. Analytics data follows
+the retention setting of
+[Google Analytics: 14 months]
+.
+Your rights
+Depending on where you live (for example under the GDPR in Europe or the CCPA in
+California), you can ask to see, correct or delete the personal data we hold about you. Email
+[privacy@yoursite.com]
+ and we reply within 30 days.
+Children
+This site is not directed at children under 13, and we do not knowingly collect their personal
+data. If you believe a child has sent us personal data, contact us and we will delete it.
+Third-party links
+Our pages link to other sites, such as Google Play and VirusTotal. Their own privacy policies
+apply when you visit them.
+Changes to this policy
+We may update this policy and will change the "Last updated" date at the top. Please check
+this page from time to time.

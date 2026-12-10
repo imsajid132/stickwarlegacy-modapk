@@ -1,0 +1,33 @@
+Contact Us
+Use this page to report a broken link, a file that does not install, or a mod feature that does
+not work. You can also send DMCA requests and general questions here.
+Email
+[contact@yoursite.com]
+. We reply within
+[48 hours]
+, Monday to Friday.
+Contact form fields
+Field
+Type
+Name
+Text, required
+Email
+Email, required
+Topic
+Dropdown: Broken link / File not working / Mod feature problem /
+DMCA / Other
+Page or file
+Text (auto-filled from the "Report broken link" button)
+Phone model and Android
+version
+Text, optional
+Message
+Text area, required
+Before you write
+"App not installed": uninstall the Play Store version first, then try again.
+Mod Menu missing: see the fixes on the
+Mod Menu page
+.
+Copyright request: follow the steps on our
+DMCA page
+ so we can act faster.

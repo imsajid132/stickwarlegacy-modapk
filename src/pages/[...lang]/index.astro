@@ -1,0 +1,373 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised, LOCALE_TAGS } from '../../i18n/config.ts';
+
+/* One template, both languages. The default locale takes no prefix, so an
+   undefined param emits the English page at the address it always had, and
+   'id' emits the same page under /id/. */
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Toc from '../../components/Toc.astro';
+import Shots from '../../components/Shots.astro';
+import DataTable from '../../components/DataTable.astro';
+import VersionTable from '../../components/VersionTable.astro';
+import Faq from '../../components/Faq.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import { homepage } from '../../data/content.ts';
+import { SITE_NAME } from '../../data/site.ts';
+
+/* Destructured into the same names the markup already used, so switching
+   language changes nothing below this line. */
+const {
+  game, lede, ledeClosing, infoTable, unlocks, modHighlights,
+  versionPicker, versionPickerNote,
+  comparison, hackSection, about, gameModes, units, unitsNote, whatsNew,
+  olderVersions, safety, pros, cons, sequel,
+  faqs, DOWNLOAD_URL, chrome,
+} = homepage[locale];
+
+const site = Astro.site?.href ?? 'https://example.com/';
+
+const schema = [
+  /* Names the site itself, so a search engine can tie the two language
+     trees to one publisher instead of reading them as separate sites. No
+     SearchAction: there is no site search for it to point at. */
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: site,
+    inLanguage: LOCALE_TAGS[locale],
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: site },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Stick War Legacy Mod APK',
+    operatingSystem: 'Android 7.0+',
+    applicationCategory: 'GameApplication',
+    applicationSubCategory: 'Strategy',
+    softwareVersion: game.version,
+    fileSize: game.size,
+    author: { '@type': 'Organization', name: game.developer },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={chrome.metaTitle}
+  description={chrome.metaDescription}
+  schema={schema}
+>
+  <Hero
+    title={game.title}
+    intro={game.intro}
+    developer={game.developer}
+    category={chrome.category}
+    modLine={chrome.modLine}
+    badges={[
+      { label: chrome.badges.mod, tone: 'mod' },
+      { label: chrome.badges.offline, tone: 'free' },
+      { label: chrome.badges.noRoot, tone: 'info' },
+      { label: game.size, tone: 'plain' },
+    ]}
+    strip={[
+      { k: chrome.strip.version, v: game.version },
+      { k: chrome.strip.size, v: game.size },
+      { k: chrome.strip.android, v: chrome.androidValue },
+      { k: chrome.strip.scan, v: chrome.scanValue },
+    ]}
+    cta={{ label: chrome.ctaDownload(game.size), href: DOWNLOAD_URL }}
+    cta2={{
+      label: chrome.cta2,
+      href: localised('/stick-war-legacy-mod-menu/', locale),
+    }}
+  >
+    <p slot="band-note" class="band-note">{chrome.bandNote(game.updated)}</p>
+  </Hero>
+
+  <Toc items={chrome.toc} />
+
+  <div class="wrap body">
+      <section class="lede-row">
+        <div class="prose lede">
+        {lede.map((p) => <p>{p}</p>)}
+
+        <p class="chips-intro">{chrome.chipsIntro}</p>
+        <p class="chips">
+          {modHighlights.map((h) => (
+            <a class="chip-btn" href={`#unlock-${h.unlock}`}>{h.label}</a>
+          ))}
+        </p>
+
+        <p>{ledeClosing}</p>
+        </div>
+
+        <figure class="lede-shot">
+          <img
+            src="/screenshots/army-320-night-600.webp"
+            srcset="/screenshots/army-320-night-600.webp 600w, /screenshots/army-320-night-1200.webp 1200w"
+            sizes="(min-width: 940px) 400px, 92vw"
+            width="1200" height="540" loading="lazy" decoding="async"
+            alt={chrome.ledeShot.alt}
+          />
+          <figcaption>{chrome.ledeShot.caption}</figcaption>
+        </figure>
+      </section>
+
+    <section aria-labelledby="info">
+      <div class="section-head"><h2 id="info">{chrome.h.info}</h2></div>
+      <DataTable head={chrome.tableHead} rows={infoTable.map((r) => [r.detail, r.value])} rowHeaders />
+    </section>
+
+    <section aria-labelledby="unlocks">
+      <div class="section-head"><h2 id="unlocks">{chrome.h.unlocks}</h2></div>
+      <p class="prose">{chrome.unlocksIntro}</p>
+
+      <div class="cardgrid cardgrid--medal">
+        {unlocks.map((u, i) => (
+          <article id={`unlock-${i}`}>
+            <h3>{u.title}</h3>
+            <p>
+              {u.body}
+              {u.link && (
+                <>
+                  {' '}{u.link.before}<a href={u.link.href}>{u.link.text}</a>{u.link.after}
+                </>
+              )}
+            </p>
+            {u.extra && <p>{u.extra}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="which">
+      <div class="section-head">
+        <h2 id="which">{chrome.h.which}</h2>
+      </div>
+      <DataTable head={versionPicker.head} rows={versionPicker.rows} rowHeaders />
+      <p class="note">{versionPickerNote}</p>
+    </section>
+
+    <section aria-labelledby="compare">
+      <div class="section-head"><h2 id="compare">{chrome.h.compare}</h2></div>
+      <DataTable head={comparison.head} rows={comparison.rows} rowHeaders />
+    </section>
+
+    <section aria-labelledby="proof">
+      <div class="section-head"><h2 id="proof">{chrome.h.proof}</h2></div>
+      <p class="prose">{chrome.proofIntro}</p>
+      <Shots shots={chrome.proofShots} />
+    </section>
+
+    <section aria-labelledby="hack">
+      <div class="section-head"><h2 id="hack">{hackSection.title}</h2></div>
+      <div class="prose">{hackSection.body.map((p) => <p>{p}</p>)}</div>
+    </section>
+
+    <section aria-labelledby="about">
+      <div class="section-head"><h2 id="about">{chrome.h.about}</h2></div>
+      <div class="prose">{about.map((p) => <p>{p}</p>)}</div>
+
+      <Shots cols={2} shots={chrome.aboutShots} />
+
+      <h3 class="sub">{chrome.subGameModes}</h3>
+      <dl class="deflist">
+        {gameModes.map((m) => (
+          <div>
+            <dt>{m.name}:</dt>
+            <dd>
+              {m.body}
+              {m.tip && <p class="note">{m.tip}</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 class="sub">{chrome.subBosses}</h3>
+      <p class="prose">{chrome.bossesBody}</p>
+
+      <h3 class="sub">{chrome.subUnits}</h3>
+      <DataTable head={units.head} rows={units.rows} rowHeaders />
+      <p class="note">{unitsNote}</p>
+    </section>
+
+    <section aria-labelledby="new">
+      <div class="section-head"><h2 id="new">{chrome.h.whatsNew(game.version)}</h2></div>
+      <ul class="changes">
+        {whatsNew.map((c) => <li>{c}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="install">
+      <div class="section-head">
+        <h2 id="install">{chrome.h.install}</h2>
+      </div>
+      <ol class="steps">
+        {chrome.installSteps(game.size).map((step) => <li set:html={step} />)}
+      </ol>
+
+      <div class="callouts">
+        <p class="callout" set:html={chrome.callouts[0]} />
+        <p class="callout callout--warn" set:html={chrome.callouts[1]} />
+      </div>
+    </section>
+
+    <section aria-labelledby="versions">
+      <div class="section-head"><h2 id="versions">{chrome.h.versions}</h2></div>
+      <VersionTable head={olderVersions.head} rows={olderVersions.rows} />
+
+      <a class="btn btn--primary dl2" href={DOWNLOAD_URL}>
+        {chrome.ctaDownload(game.size)}
+      </a>
+    </section>
+
+    <section aria-labelledby="safe">
+      <div class="section-head"><h2 id="safe">{safety.title}</h2></div>
+      <div class="prose">
+        <p>{safety.body}</p>
+      </div>
+      <Shots
+        cols={1}
+        shots={[{ name: 'virustotal', w: 1200, h: 528, ...chrome.safetyShot }]}
+      />
+      <div class="prose">
+        <p>{safety.after}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="proscons">
+      <div class="section-head"><h2 id="proscons">{chrome.h.proscons}</h2></div>
+      <ProsCons pros={pros} cons={cons} />
+    </section>
+
+    <section aria-labelledby="sequel">
+      <div class="section-head"><h2 id="sequel">{sequel.title}</h2></div>
+      <div class="prose"><p>{sequel.body}</p></div>
+    </section>
+
+      <section aria-labelledby="faq">
+        <div class="section-head"><h2 id="faq">{chrome.h.faq}</h2></div>
+        <Faq items={faqs} />
+      </section>
+  </div>
+
+  <!-- On a phone the hero's download button scrolls away within a screen or
+       two, so it stays reachable from a bar pinned to the bottom. -->
+  <a class="dockbar" href={DOWNLOAD_URL}>
+    <img src="/stick-war-legacy-icon.png" alt="" width="240" height="240" />
+    <span class="dockbar__text">
+      <b>{game.shortTitle}</b>
+      <small>v{game.version} &middot; {game.size}</small>
+    </span>
+    <span class="dockbar__cta">{chrome.dockCta}</span>
+  </a>
+</BaseLayout>
+
+<style>
+  /* The lede reads at 60ch, which leaves the right half of the band empty on a
+     laptop. A single picture fills it and shows the mod before any heading. */
+  .lede-row {
+    display: grid;
+    gap: 26px;
+    align-items: start;
+  }
+
+  @media (min-width: 940px) {
+    .lede-row { grid-template-columns: minmax(0, 1fr) 400px; }
+  }
+
+  .lede-shot { margin: 0; }
+
+  .lede-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--out);
+    border-radius: var(--r-md);
+    box-shadow: var(--pop);
+  }
+
+  .lede-shot figcaption {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .band-note {
+    margin-top: 10px;
+    color: var(--sky-deep);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .dockbar { display: none; }
+
+  @media (max-width: 1019px) {
+    .dockbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px var(--gutter);
+      padding-bottom: calc(9px + env(safe-area-inset-bottom));
+      background: var(--gold);
+      border-top: var(--out);
+      color: var(--ink-900);
+      text-decoration: none;
+    }
+
+    .dockbar img { flex: none; width: 38px; height: 38px; border: var(--out); border-radius: 9px; }
+
+    /* The title has to stay on one line — wrapped, it doubles the bar's height
+       and pushes the button out of reach. */
+    .dockbar__text { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+    .dockbar__text b,
+    .dockbar__text small {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dockbar__text b { font-size: 0.9rem; font-weight: 800; }
+    .dockbar__text small { font-size: 0.76rem; color: #5e4a12; font-weight: 600; }
+
+    .dockbar__cta {
+      flex: none;
+      padding: 9px 20px;
+      border: var(--out);
+      border-radius: var(--r-md);
+      background: #fff;
+      box-shadow: var(--pop-sm);
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Clear the bar so the last section is not trapped behind it. */
+    .body { padding-bottom: 6rem; }
+  }
+</style>

@@ -1,0 +1,649 @@
+/* ===========================================================================
+   Stick War Legacy mod site — design system
+
+   The look is taken from the game itself, not from a generic app-store
+   template. Three things carry it:
+
+     1. The icon's sky-burst. Light blue rays firing out of the centre behind a
+        black stick archer. That burst is the hero background.
+     2. Bold black outlines. The game's art is stick figures — heavy black
+        lines on flat colour — so every panel, button and pill here gets a 3px
+        black border and a hard offset shadow instead of a soft blur. Soft
+        shadows and thin grey hairlines are what made the earlier draft read as
+        a template.
+     3. Game-UI buttons. Chunky, gold, bevelled, and they sink when pressed.
+
+   The reading area is warm paper rather than cool grey, so the bright hero
+   doesn't slam into a cold page.
+   =========================================================================== */
+
+:root {
+  /* --- game palette ------------------------------------------------- */
+  --sky:        #3bb0e5;
+  --sky-lt:     #8fd8f5;
+  --sky-dark:   #1b7fb3;
+  --sky-deep:   #0d4b6b;
+  --sky-tint:   #dff1fb;
+  --gold:       #ffc221;
+  --gold-hi:    #ffdc6b;
+  --gold-dk:    #d99400;
+  --gold-deep:  #8a5c00;
+  --gold-tint:  #fff4d6;
+  --grass:      #7cb342;
+  --grass-dk:   #5d8f2f;
+  --ink-900:    #141414;
+  --ink-850:    #1f1f1f;
+  --ink-750:    #3d3d3d;
+  --ink-700:    #555555;
+  --red:        #e03a30;
+  --green:      #36b35a;
+
+  /* --- surfaces ------------------------------------------------------ */
+  --page:        #fdf8ee;
+  --bg:          var(--page);
+  --bg-raised:   #ffffff;
+  --bg-sunken:   #f5edde;
+  --surface:     #fffdf8;
+  --border:      var(--ink-900);
+  --border-soft: #ece3d2;
+
+  /* --- text ---------------------------------------------------------- */
+  --text:        #141414;
+  --text-muted:  #4a4a4a;
+  --text-faint:  #7a7268;
+
+  /* --- roles --------------------------------------------------------- */
+  --accent:     var(--gold);
+  --accent-ink: #141414;
+  --link:       var(--sky-dark);
+  --btn-bg:     var(--bg-raised);
+  --btn-fg:     var(--text);
+
+  /* --- type ---------------------------------------------------------- */
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Bangers", Impact, "Haettenschweiler", var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- metrics ------------------------------------------------------- */
+  --wrap: 1120px;
+  --wrap-text: 720px;
+  --gutter: 18px;
+  --header-h: 60px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* The outline-and-hard-shadow pair the whole site is built on. */
+  --out:     3px solid var(--ink-900);
+  --out-2:   2px solid var(--ink-900);
+  --pop:     5px 5px 0 var(--ink-900);
+  --pop-sm:  3px 3px 0 var(--ink-900);
+  --shadow-sm: var(--pop-sm);
+  --shadow-md: var(--pop-sm);
+  --shadow-lg: var(--pop);
+
+  /* White pills that sit in the page copy, as opposed to the ones on the
+     gold bar. The dark theme moves these; the ones on gold stay white. */
+  --chip-bg: #fff;
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme.
+
+   The site is built on one idea: a black outline and a hard black shadow on
+   warm paper. Turn the paper dark and a black outline disappears, so in the
+   dark the outline colour itself flips to near-white. Everything inherits it
+   through --out and --pop, so the drawing survives the switch intact.
+
+   Two kinds of surface stay bright in both themes, because they are the
+   game's own chrome rather than page background: the gold header bar and the
+   hero's sky. Those re-pin the dark ink locally, which their children inherit,
+   so they keep their black outlines and look untouched.
+--------------------------------------------------------------------------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* The outline, now light. */
+  --ink-900: #e9e5dd;
+  --ink-850: #d6d1c8;
+  --ink-750: #b2aca1;
+  --ink-700: #98928a;
+
+  --page:        #15181c;
+  --bg-raised:   #1e2228;
+  --bg-sunken:   #111417;
+  --surface:     #1e2228;
+  --border-soft: #2d333b;
+  --chip-bg:     #232830;
+
+  --text:        #f1eee8;
+  --text-muted:  #bdb7ac;
+  --text-faint:  #8f897f;
+
+  /* Tints are washes behind copy, so they go dark too. */
+  --sky-tint:  #17262e;
+  --gold-tint: #2b2413;
+  --sky-deep:  #9fd9f2;
+
+  --link:   var(--sky-lt);
+  --btn-bg: var(--bg-raised);
+  --btn-fg: var(--text);
+}
+
+/* The bright chrome keeps the black outline it was drawn with, and the dark
+   lettering that goes with it. Setting the variables on the element is
+   enough: they resolve per element, so everything inside follows without
+   naming them one by one. The text colours matter as much as the outline —
+   leave them light and the copy on the hero's sky turns to pale grey. */
+:root[data-theme='dark'] :is(.site-head, .band, .dockbar, .chip, .chip-btn, .badge--info, .badge--mod, .badge--free, .shots__zoom, .shotbox__x, .hud li) {
+  --ink-900: #141414;
+  --text:       #141414;
+  --text-muted: #4a4a4a;
+  --text-faint: #7a7268;
+  --link:       var(--sky-dark);
+  --sky-deep:   #0d4b6b;
+  --chip-bg:    #fff;
+}
+
+/* Re-stating the colour matters as much as re-stating the variable. `color`
+   is settled once on <body>; anything inside inherits that computed value,
+   and moving --text underneath it changes nothing. These are the containers
+   whose children lean on inherited colour, so the dark lettering has to be
+   put back into the chain here. The chips and badges are left out on
+   purpose: each already names its own colour, and a red badge's white
+   lettering would lose to this rule. */
+:root[data-theme='dark'] :is(.site-head, .band, .dockbar, .hud li) {
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 14px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+@media (min-width: 900px) {
+  body { font-size: 17px; }
+}
+
+img, svg, video { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.8rem, 1.1rem + 3.2vw, 3.2rem); }
+h2 { font-size: clamp(1.55rem, 1.2rem + 1.7vw, 2.25rem); }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+
+/* Bangers has no lowercase of its own worth the name, so body-weight
+   sub-headings stay in Barlow where they need to read as text. */
+.h-plain {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--link); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { color: var(--sky-deep); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border: var(--out-2);
+  border-radius: 6px;
+  background: var(--gold-tint);
+  overflow-wrap: anywhere;
+}
+
+/* --- layout ---------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  padding: 10px 16px;
+  border: var(--out);
+  border-radius: var(--r-sm);
+  background: var(--gold);
+  color: var(--ink-900);
+  font-weight: 800;
+}
+
+.skip:focus { left: 8px; top: 8px; }
+
+/* --- buttons ---------------------------------------------------------
+   Game buttons, not web buttons: thick outline, bevel, and a hard shadow
+   they drop into when pressed. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: var(--out);
+  border-radius: var(--r-md);
+  background: var(--btn-bg);
+  box-shadow: var(--pop);
+  color: var(--btn-fg);
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .07s, box-shadow .07s;
+}
+
+.btn:hover { color: var(--btn-fg); }
+.btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink-900); }
+
+.btn svg { width: 22px; height: 22px; }
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-dk));
+  color: var(--accent-ink);
+}
+
+.btn--primary:hover { color: var(--accent-ink); filter: brightness(1.05); }
+
+.btn--blue {
+  background: linear-gradient(180deg, var(--sky-lt), var(--sky) 55%, var(--sky-dark));
+  color: var(--ink-900);
+}
+
+.btn--blue:hover { color: var(--ink-900); filter: brightness(1.05); }
+
+.btn--sm { padding: 8px 16px; font-size: 1.05rem; box-shadow: var(--pop-sm); }
+.btn--sm:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink-900); }
+
+/* --- badges and chips ------------------------------------------------ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: var(--out);
+  border-radius: var(--r-pill);
+  background: var(--chip-bg);
+  box-shadow: var(--pop-sm);
+  color: var(--ink-900);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.badge--mod   { background: var(--red);   color: #fff; }
+.badge--free  { background: var(--green); color: #fff; }
+.badge--info  { background: var(--sky-lt); }
+.badge--plain { background: var(--chip-bg); }
+
+/* Benefit buttons — the "what you actually get" row inside the copy. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 7px;
+  border: var(--out);
+  border-radius: var(--r-pill);
+  background: var(--gold);
+  box-shadow: var(--pop-sm);
+  color: var(--ink-900);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .07s, box-shadow .07s;
+}
+
+.chip:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink-900); color: var(--ink-900); }
+.chip--blue { background: var(--sky-lt); }
+.chip--white { background: #fff; }
+
+.chip__ic {
+  flex: none;
+  width: 27px; height: 27px;
+  display: grid;
+  place-items: center;
+  border: var(--out-2);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.chip__ic svg { width: 14px; height: 14px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* --- surfaces --------------------------------------------------------- */
+
+.card,
+.panel {
+  border: var(--out);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--pop);
+  padding: 16px;
+}
+
+@media (min-width: 760px) {
+  .card, .panel { padding: 20px; }
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 10px;
+}
+
+/* A solid rule running out of the heading, like a game-menu divider. */
+.section-head::after {
+  content: "";
+  flex: 1;
+  height: 4px;
+  background: var(--ink-900);
+}
+
+.section-head h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+.prose > p + p { margin-top: 0.9rem; }
+.prose p { color: var(--text-muted); max-width: 72ch; }
+.prose strong { color: var(--text); font-weight: 700; }
+
+.body { padding-top: 1.8rem; padding-bottom: 3rem; }
+.body > section + section { margin-top: 2.6rem; }
+
+.note {
+  margin-top: 0.5rem;
+  color: var(--text-faint);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.sub {
+  margin-top: 0.3rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* --- numbered steps ---------------------------------------------------
+   Gold coins down the left, joined by a line: the game's own level rail. */
+
+.steps {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 1.1rem 52px;
+  color: var(--text-muted);
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: -2px;
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  border: var(--out);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--pop-sm);
+  color: var(--ink-900);
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 16px; top: 36px; bottom: 6px;
+  width: 3px;
+  background: var(--ink-900);
+  opacity: .22;
+}
+
+.steps li:last-child { padding-bottom: 0; }
+.steps strong { color: var(--text); font-weight: 700; }
+
+/* Android's settings paths are long; let them wrap on a phone and only pin
+   them to one line once the column can hold one. */
+.steps code { overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  .steps code { white-space: nowrap; }
+}
+
+/* --- changelog -------------------------------------------------------- */
+
+.changes {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changes li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--text-muted);
+}
+
+.changes li + li { margin-top: 0.5rem; }
+
+.changes li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 0.6em;
+  width: 11px; height: 11px;
+  border: var(--out-2);
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* --- callouts --------------------------------------------------------- */
+
+.callout {
+  padding: 13px 16px;
+  border: var(--out);
+  border-left-width: 10px;
+  border-radius: var(--r-md);
+  background: var(--sky-tint);
+  box-shadow: var(--pop-sm);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.callout--warn { background: #ffe9e7; }
+.callout strong { color: inherit; font-weight: 800; }
+
+.callouts { display: grid; gap: 0.7rem; margin-top: 0.7rem; max-width: 76ch; }
+
+/* --- definition lists -------------------------------------------------- */
+
+.dl2 { margin-top: 1.3rem; }
+
+.deflist { margin-top: 1rem; max-width: 76ch; }
+
+.deflist > div {
+  padding: 0.6rem 0;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.deflist > div:last-child { border-bottom: 0; }
+.deflist dt { display: inline; font-weight: 800; color: var(--text); }
+.deflist dd { display: inline; margin: 0 0 0 0.3rem; color: var(--text-muted); }
+
+/* --- card grids -------------------------------------------------------- */
+
+.cardgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(262px, 1fr));
+  gap: 18px;
+  margin-top: 1.3rem;
+}
+
+.cardgrid > article {
+  border: var(--out);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  box-shadow: var(--pop);
+  padding: 16px;
+}
+
+.cardgrid > article h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.cardgrid > article p { color: var(--text-muted); font-size: 0.95rem; }
+.cardgrid--sky > article { background: var(--sky-tint); }
+
+/* ---- lede, benefit chips and numbered cards (homepage + Mod Menu) ---- */
+
+.lede p:first-child { font-size: 1.06rem; }
+
+.chips-intro {
+  margin-top: 1.4rem;
+  font-family: var(--font-head);
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+}
+
+/* The benefit buttons. They are links, not decoration: each one jumps to the
+   card further down that explains it, which is why they sit in the copy
+   rather than in a feature grid nobody scrolls to. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.7rem;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border: var(--out);
+  border-radius: var(--r-pill);
+  background: var(--gold);
+  box-shadow: var(--pop-sm);
+  color: var(--ink-900);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .07s, box-shadow .07s;
+}
+
+.chip-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink-900);
+  color: var(--ink-900);
+}
+
+/* Two alternating fills so the row reads as a set of buttons rather than one
+   solid gold block. */
+.chip-btn:nth-child(3n + 2) { background: var(--sky-lt); }
+.chip-btn:nth-child(3n + 3) { background: #fff; }
+
+/* Unlock cards get the id the chips jump to, so the landing spot needs to
+   clear the sticky header. */
+.cardgrid > article { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+/* A gold medallion punched over the corner, the way the game badges a unit.
+   Numbered from a counter so the cards stay plain data. */
+.cardgrid--medal { margin-top: 2.2rem; counter-reset: medal; }
+
+.cardgrid--medal > article {
+  position: relative;
+  counter-increment: medal;
+  padding-top: 34px;
+}
+
+.cardgrid--medal > article::before {
+  content: counter(medal);
+  position: absolute;
+  top: -18px;
+  left: 16px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: var(--out);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--pop-sm);
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Unit cards: a gold medallion punched over the top-left corner, the way the
+   game badges its units. */
+.unit { position: relative; padding-top: 34px !important; }
+
+.unit__badge {
+  position: absolute;
+  top: -18px; left: 16px;
+  width: 50px; height: 50px;
+  display: grid;
+  place-items: center;
+  border: var(--out);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--pop-sm);
+}
+
+.unit__badge svg { width: 25px; height: 25px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

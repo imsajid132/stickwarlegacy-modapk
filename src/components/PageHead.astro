@@ -1,0 +1,88 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+interface Props {
+  title: string;
+  crumbs?: { label: string; href?: string }[];
+  updated?: string;
+}
+const { title, crumbs = [], updated } = Astro.props;
+/* The same trail the reader sees, in the form a search engine reads, so the
+   result can show "Home > Mod Menu" instead of a bare address. The last step
+   carries no item: it is the page you are already on. */
+const crumbSchema = crumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href
+      ? { item: new URL(c.href, Astro.site ?? 'https://example.com').href }
+      : {}),
+  })),
+} : null;
+---
+
+<header class="phead">
+  <div class="wrap">
+    {crumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+    )}
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label={t.breadcrumb}>
+        <ol>
+          {crumbs.map((c, i) => (
+            <li aria-current={i === crumbs.length - 1 ? 'page' : undefined}>
+              {c.href ? <a href={c.href}>{c.label}</a> : c.label}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <h1>{title}</h1>
+    {updated && <p class="phead__meta">{t.lastUpdated} {updated}</p>}
+  </div>
+</header>
+
+<style>
+  .phead {
+    padding: 1.2rem 0 1.6rem;
+    border-bottom: var(--out);
+    background:
+      radial-gradient(900px 220px at 12% -40%, color-mix(in srgb, var(--sky) 16%, transparent), transparent 70%),
+      var(--bg-sunken);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: 0.84rem;
+    color: var(--text-faint);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.4rem;
+    color: var(--text-faint);
+  }
+  .crumbs a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--gold);
+  }
+  h1 {
+    max-width: 24ch;
+  }
+  .phead__meta {
+    margin-top: 0.6rem;
+    font-size: 0.86rem;
+    color: var(--text-faint);
+  }
+</style>

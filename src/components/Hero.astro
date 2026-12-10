@@ -1,0 +1,407 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+/* The above-the-fold band: the game's own sky-burst, rolling hills and the
+   Order marching out, with the app card sitting on top of it. Every page uses
+   it, so the artwork is drawn here as SVG rather than loaded as an image —
+   it stays sharp at any width and costs no request. */
+interface Props {
+  title: string;
+  intro: string;
+  developer?: string;
+  category?: string;
+  /** Short "MOD: a, b, c" line — the first thing people look for. */
+  modLine?: string;
+  /** Either a plain label or one with a colour role. */
+  badges?: (string | { label: string; tone?: 'mod' | 'free' | 'info' | 'plain' })[];
+  strip?: { k: string; v: string }[];
+  facts?: { label: string; value: string }[];
+  cta: { label: string; href: string };
+  cta2?: { label: string; href: string };
+  crumbs?: { label: string; href?: string }[];
+}
+
+const {
+  title, intro, developer, category, modLine, badges = [], strip = [],
+  facts = [], cta, cta2, crumbs = [],
+} = Astro.props;
+/* The same trail the reader sees, in the form a search engine reads, so the
+   result can show "Home > Mod Menu" instead of a bare address. The last step
+   carries no item: it is the page you are already on. */
+const crumbSchema = crumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href
+      ? { item: new URL(c.href, Astro.site ?? 'https://example.com').href }
+      : {}),
+  })),
+} : null;
+
+// Older pages pass a plain list of words; the newer ones pass tones as well.
+const badgeList = badges.map((b) =>
+  typeof b === 'string' ? { label: b, tone: 'plain' as const } : b);
+
+// One icon per strip slot, picked by its label so callers stay plain data.
+const stripIcon = (k: string) => {
+  const key = k.toLowerCase();
+  if (key.includes('version')) return 'star';
+  if (key.includes('size')) return 'box';
+  if (key.includes('android') || key.includes('require')) return 'phone';
+  if (key.includes('virus') || key.includes('scan') || key.includes('safe')) return 'shield';
+  return 'star';
+};
+---
+
+<section class="band">
+  <svg class="band__hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 76 L120 44 L250 78 L380 40 L520 84 L660 48 L800 88 L940 52 L1080 86 L1200 56 L1200 150 L0 150Z" fill="#2a93c9"/>
+    <path d="M0 104 L150 82 L300 110 L450 84 L600 114 L760 88 L920 118 L1070 92 L1200 116 L1200 150 L0 150Z" fill="#7cb342"/>
+    <path d="M0 126 L1200 118 L1200 150 L0 150Z" fill="#5d8f2f"/>
+  </svg>
+
+  <svg class="band__troops" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g fill="#141414">
+      <!-- swordsman -->
+      <g transform="translate(110 126)">
+        <circle cx="0" cy="-44" r="9"/><rect x="-3.4" y="-36" width="6.8" height="25" rx="3"/>
+        <path d="M-1 -11 L-10 11 l6 2.6 L0 -2 l4.4 10.6 L10 11 L1 -11z"/>
+        <rect x="0" y="-33" width="19" height="6" rx="2.8" transform="rotate(-36 0 -30)"/>
+        <path d="M14 -48 l26 -26 4.4 4.6 -26 26z" fill="#dfe7ea" stroke="#141414" stroke-width="2"/>
+      </g>
+      <!-- archer -->
+      <g transform="translate(214 130)">
+        <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+        <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L14 8 L1 -10z"/>
+        <rect x="-19" y="-32" width="21" height="5.6" rx="2.6"/>
+        <path d="M19 -56 q13 15 0 30" stroke="#8a5a14" stroke-width="4.6" fill="none"/>
+        <rect x="-3" y="-44" width="27" height="3.2" rx="1.6" fill="#dfe7ea" stroke="#141414" stroke-width="1.4"/>
+      </g>
+      <!-- spearton, shield up -->
+      <g transform="translate(318 124)">
+        <circle cx="0" cy="-46" r="9.6"/><rect x="-3.8" y="-38" width="7.6" height="27" rx="3.4"/>
+        <path d="M-1 -11 L-12 12 l6.4 2.6 L0 -2 l5 12 L12 12 L1 -11z"/>
+        <rect x="-22" y="-39" width="17" height="29" rx="5" fill="#2a93c9" stroke="#141414" stroke-width="3"/>
+        <rect x="15" y="-76" width="4" height="80" rx="2" fill="#8a5a14"/>
+        <path d="M17 -87 l7 14 -14 0z" fill="#dfe7ea" stroke="#141414" stroke-width="1.6"/>
+      </g>
+      <!-- giant -->
+      <g transform="translate(448 118) scale(1.5)">
+        <circle cx="0" cy="-42" r="11"/><rect x="-6.6" y="-33" width="13.2" height="25" rx="5"/>
+        <path d="M-2 -8 L-12 12 l6.6 2.6 L0 -1 l5.4 13 L12 12 L2 -8z"/>
+        <rect x="3" y="-30" width="20" height="7" rx="3.4" transform="rotate(-24 3 -27)"/>
+        <rect x="19" y="-57" width="9" height="29" rx="4" transform="rotate(16 23 -42)" fill="#8a5a14" stroke="#141414" stroke-width="2"/>
+      </g>
+      <!-- the enemy line, holding the far side -->
+      <g opacity=".85">
+        <g transform="translate(1000 122) scale(.92)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="-21" y="-32" width="21" height="5.6" rx="2.6"/>
+        </g>
+        <g transform="translate(1084 126) scale(.84)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="-24" y="-35" width="24" height="5.6" rx="2.6"/>
+        </g>
+        <g transform="translate(1152 122) scale(.76)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="0" y="-46" width="22" height="5" rx="2.4" transform="rotate(-28 0 -44)"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div class="wrap band__inner">
+    {crumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+    )}
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label={t.breadcrumb}>
+        <ol>
+          {crumbs.map((c, i) => (
+            <li aria-current={i === crumbs.length - 1 ? 'page' : undefined}>
+              {c.href ? <a href={c.href}>{c.label}</a> : c.label}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <div class="app">
+      <img class="app__icon" src="/stick-war-legacy-icon.png" width="116" height="116"
+           alt="Stick War: Legacy icon" />
+      <div class="app__meta">
+        <h1 class="app__title">{title}</h1>
+        {(developer || category) && (
+          <p class="app__by">
+            {developer}{developer && category ? ' · ' : ''}{category}
+            {facts.length > 0 ? ' · 100,000,000+ installs' : ''}
+          </p>
+        )}
+        {badgeList.length > 0 && (
+          <ul class="app__badges">
+            {badgeList.map((b) => (
+              <li><span class={`badge badge--${b.tone ?? 'plain'}`}>{b.label}</span></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+
+    {modLine && (
+      <p class="modbar"><b>MOD</b><span>{modLine}</span></p>
+    )}
+
+    <p class="band__lede">{intro}</p>
+
+    {strip.length > 0 && (
+      <ul class="hud">
+        {strip.map((s) => (
+          <li>
+            <span class="hud__ic" aria-hidden="true">
+              {stripIcon(s.k) === 'star' && (
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 6 .9-4.4 4.2 1 6-5.6-3-5.6 3 1-6L3 8.9 9 8z"/></svg>
+              )}
+              {stripIcon(s.k) === 'box' && (
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v5H4zm0 7h16v9H4z"/></svg>
+              )}
+              {stripIcon(s.k) === 'phone' && (
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v18H7z"/></svg>
+              )}
+              {stripIcon(s.k) === 'shield' && (
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/></svg>
+              )}
+            </span>
+            <span class="hud__txt">
+              <span class="hud__k">{s.k}</span>
+              <span class="hud__v">{s.v}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <p class="band__cta">
+      <a class="btn btn--primary" href={cta.href}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 18v2h16v-2" />
+        </svg>
+        {cta.label}
+      </a>
+      {cta2 && <a class="btn" href={cta2.href}>{cta2.label}</a>}
+    </p>
+
+    <slot name="band-note" />
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-bottom: 128px;
+    border-bottom: var(--out);
+    background: radial-gradient(circle at 50% 42%,
+      #bfe9fb 0%, #7fd0f2 34%, var(--sky) 62%, var(--sky-dark) 100%);
+  }
+
+  /* The icon's own sky-burst. It turns very slowly — enough to feel alive on
+     a static page, slow enough that nobody watching the text notices it. */
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 150%;
+    z-index: -2;
+    background: repeating-conic-gradient(from 0deg at 50% 46%,
+      rgba(255, 255, 255, .3) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 15deg);
+    animation: band-spin 70s linear infinite;
+  }
+
+  @keyframes band-spin { to { transform: rotate(360deg); } }
+
+  /* Its own element rather than part of the backdrop, so the battle line
+     always lands in the clear strip below the buttons however tall the band
+     grows on a narrow screen. */
+  /* Two layers, one picture. The hills stretch the whole width, because a
+     hill is just a shape and nobody can tell it was pulled sideways. The
+     figures keep their proportions and sit centred over them.
+
+     Both get the same height, and that height is what keeps the two in
+     register: below 1056px it is the viewport over 8, which is exactly the
+     scale 'meet' picks for the figures, so their feet always land on the
+     ground line. Above that the figures stop growing at 132px while the
+     hills carry on to both edges. */
+  .band__hills,
+  .band__troops {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    width: 100%;
+    height: min(132px, 12.5vw);
+  }
+
+  @media (max-width: 620px) {
+    .band { padding-bottom: 104px; }
+  }
+
+  .band__inner { padding-top: 0; }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 14px 0 0;
+    list-style: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--sky-deep);
+  }
+
+  .crumbs a { color: var(--sky-deep); }
+  .crumbs li + li::before { content: "›"; margin-right: 7px; }
+
+  .app { display: flex; gap: 18px; align-items: flex-start; margin-top: 14px; }
+
+  .app__icon {
+    flex: none;
+    width: 116px; height: 116px;
+    border: var(--out);
+    border-radius: 26px;
+    box-shadow: var(--pop);
+  }
+
+  @media (max-width: 620px) {
+    .app__icon { width: 84px; height: 84px; border-radius: 19px; }
+  }
+
+  .app__meta { min-width: 0; }
+
+  /* White fill with a heavy black stroke — the game's own title treatment. */
+  .app__title {
+    color: #fff;
+    -webkit-text-stroke: 5px var(--ink-900);
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 rgba(20, 20, 20, .22);
+  }
+
+  .app__by { margin-top: 8px; font-weight: 700; color: var(--sky-deep); }
+
+  .app__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .modbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 9px 15px;
+    border: var(--out);
+    border-radius: var(--r-md);
+    background: var(--ink-900);
+    box-shadow: var(--pop-sm);
+    max-width: fit-content;
+  }
+
+  .modbar b {
+    flex: none;
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #fff;
+  }
+
+  .modbar span { color: var(--gold); font-size: 0.95rem; font-weight: 700; }
+
+  @media (max-width: 620px) { .modbar { max-width: none; } }
+
+  .band__lede {
+    margin-top: 16px;
+    max-width: 60ch;
+    color: var(--sky-deep);
+    font-weight: 500;
+  }
+
+  /* The resource counters along the top of the game's HUD. */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hud li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: var(--out);
+    border-radius: var(--r-md);
+    background: #fff;
+    box-shadow: var(--pop-sm);
+    min-width: 0;
+  }
+
+  .hud__ic {
+    flex: none;
+    width: 30px; height: 30px;
+    display: grid;
+    place-items: center;
+    border: var(--out);
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hud__ic svg { width: 15px; height: 15px; }
+  .hud__txt { min-width: 0; }
+
+  .hud__k {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .hud__v {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 780px) { .hud { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Two columns on a narrow phone leave each value about 65px, which splits
+     a version number across two lines. One column instead — taller, but the
+     numbers stay whole, and they are the reason this strip exists. */
+  @media (max-width: 440px) { .hud { grid-template-columns: 1fr; } }
+
+  .band__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+
+  @media (max-width: 620px) {
+    .band__cta .btn { width: 100%; }
+  }
+</style>

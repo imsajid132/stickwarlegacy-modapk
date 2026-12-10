@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design B — Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --sky:#3bb0e5; --sky-lt:#8fd8f5; --sky-dk:#1b7fb3;
+  --sun:#ff8c42; --sun-lt:#ffc46b;
+  --gold:#ffc221; --gold-dk:#d99400; --gold-deep:#8a5c00;
+  --ink:#141414; --ink-2:#3d3d3d; --ink-3:#6e6e6e;
+  --paper:#fdf8ee; --panel:#fff;
+  --red:#e03a30; --green:#36b35a;
+
+  --head:"Bangers",Impact,sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --wrap:1120px;
+  --out:3px solid var(--ink);
+  --pop:5px 5px 0 var(--ink);
+  --pop-sm:3px 3px 0 var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+img,svg{display:block;max-width:100%}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:18px}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:400;line-height:1.02;letter-spacing:.02em}
+h1{font-size:clamp(2rem,1.2rem+3.4vw,3.4rem)}
+h2{font-size:clamp(1.6rem,1.2rem+1.8vw,2.3rem)}
+h3{font-size:1.4rem}
+a{color:var(--sky-dk)}
+
+/* ------------- top ------------- */
+.top{position:sticky;top:0;z-index:50;background:var(--gold);border-bottom:var(--out)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.logo img{width:38px;height:38px;border-radius:9px;border:var(--out)}
+.logo span{font-family:var(--head);font-size:1.75rem;letter-spacing:.03em}
+.logo i{color:#fff;font-style:normal;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.tnav{display:flex;gap:7px;list-style:none;margin:0;padding:0}
+.tnav a{display:block;padding:6px 13px;border:var(--out);border-radius:8px;background:#fff;
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;box-shadow:var(--pop-sm)}
+.tnav a:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.tnav a.on{background:var(--ink);color:var(--gold)}
+@media(max-width:900px){.tnav{display:none}}
+
+/* ------------- hero ------------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:var(--out);
+  background:
+    radial-gradient(circle at 50% 42%, #bfe9fb 0%, #7fd0f2 34%, var(--sky) 62%, var(--sky-dk) 100%);
+  padding-bottom:116px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:150%;z-index:-2;
+  background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.3) 0deg 7deg,rgba(255,255,255,0) 7deg 15deg);
+  animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero__hills{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:100%;height:150px}
+.crumbs{display:flex;gap:7px;list-style:none;margin:0;padding:14px 0 0;font-size:.84rem;font-weight:600;color:#0d4b6b}
+.crumbs a{color:#0d4b6b}
+.crumbs li+li::before{content:"›";margin-right:7px}
+
+.appcard{display:flex;gap:18px;align-items:flex-start;margin-top:14px}
+.appcard img.icon{flex:none;width:116px;height:116px;border-radius:26px;border:var(--out);box-shadow:var(--pop)}
+@media(max-width:620px){.appcard img.icon{width:84px;height:84px;border-radius:19px}}
+.appmeta{min-width:0}
+h1.title{color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 rgba(20,20,20,.22)}
+.by{margin:8px 0 0;font-weight:700;color:#0d4b6b}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0;padding:0;list-style:none}
+.tag{padding:3px 11px;border:var(--out);border-radius:999px;background:#fff;font-weight:800;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--pop-sm)}
+.tag--mod{background:var(--red);color:#fff}
+.tag--off{background:var(--green);color:#fff}
+.tag--root{background:#fff}
+.tag--size{background:var(--gold)}
+
+.modbar{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:9px 14px;border:var(--out);
+  border-radius:12px;background:var(--ink);color:var(--gold);box-shadow:var(--pop-sm);max-width:fit-content}
+.modbar b{font-family:var(--head);font-size:1.25rem;letter-spacing:.05em;color:#fff}
+.modbar span{font-weight:700;font-size:.95rem}
+@media(max-width:620px){.modbar{max-width:none}}
+
+.lede{margin:16px 0 0;max-width:60ch;font-weight:500;color:#06364e}
+
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.hud li{display:flex;align-items:center;gap:10px;padding:9px 12px;border:var(--out);border-radius:12px;
+  background:#fff;box-shadow:var(--pop-sm)}
+.hud .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold);border:var(--out)}
+.hud .ic svg{width:15px;height:15px}
+.hud dt{font-weight:800;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.hud dd{margin:0;font-family:var(--head);font-size:1.3rem;letter-spacing:.03em;line-height:1}
+@media(max-width:780px){.hud{grid-template-columns:repeat(2,1fr)}}
+
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:16px 30px;
+  border:var(--out);border-radius:14px;text-decoration:none;cursor:pointer;
+  font-family:var(--head);font-size:1.5rem;letter-spacing:.04em;color:var(--ink);
+  background:linear-gradient(180deg,#ffdc6b,var(--gold) 55%,var(--gold-dk));box-shadow:var(--pop);
+  transition:transform .07s,box-shadow .07s}
+.abtn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.abtn svg{width:24px;height:24px}
+.abtn--w{background:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.cta small{width:100%;margin-top:2px;font-weight:600;color:#06364e;font-size:.85rem}
+@media(max-width:620px){.abtn{width:100%}}
+
+/* ------------- contents ------------- */
+.contents{padding:26px 0 6px}
+.toc{border:var(--out);border-radius:16px;background:var(--panel);box-shadow:var(--pop);padding:18px 18px 20px}
+.toc__hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.toc__hd h2{font-size:1.7rem}
+.toc__hd span{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px)}
+.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 20px;margin:0;padding:0;
+  list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;align-items:center;gap:11px;padding:5px;border-radius:9px;color:var(--ink);
+  text-decoration:none;font-weight:600;font-size:.95rem}
+.toc a::before{content:counter(t);flex:none;width:28px;height:28px;display:grid;place-items:center;
+  border:var(--out);border-radius:50%;background:var(--gold);font-family:var(--head);font-size:1rem}
+.toc a:hover{background:#fff6dd}
+
+/* ------------- body ------------- */
+.main{padding:30px 0 70px}
+.sec+.sec{margin-top:44px}
+.sec__hd{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+.sec__hd::after{content:"";flex:1;height:4px;background:var(--ink)}
+.sec p{color:var(--ink-2);max-width:72ch}
+.sec p+p{margin-top:10px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 7px;border:var(--out);border-radius:999px;
+  background:var(--gold);color:var(--ink);text-decoration:none;font-weight:800;font-size:.95rem;box-shadow:var(--pop-sm)}
+.chip:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.chip .cic{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#fff;border:var(--out)}
+.chip .cic svg{width:14px;height:14px}
+.chip--b{background:var(--sky-lt)}
+.chip--w{background:#fff}
+
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.unit{position:relative;border:var(--out);border-radius:16px;background:var(--panel);box-shadow:var(--pop);padding:34px 16px 16px}
+.unit__badge{position:absolute;top:-18px;left:16px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  border:var(--out);background:var(--gold)}
+.unit__badge svg{width:25px;height:25px}
+.unit h3{margin-bottom:6px}
+.unit p{margin:0;font-size:.95rem;color:var(--ink-2)}
+
+.tablewrap{margin-top:18px;border:var(--out);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--pop)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:12px 15px;text-align:left;border-bottom:2px solid #ece3d2}
+thead th{background:var(--ink);color:var(--gold);font-family:var(--head);font-size:1.1rem;letter-spacing:.05em}
+tbody th{font-weight:700;white-space:nowrap}
+tbody td{color:var(--ink-2)}
+tbody tr:nth-child(even){background:#fdf8ee}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+.foot{background:var(--ink);color:#bdbdbd;padding:28px 0;font-size:.9rem;border-top:var(--out)}
+
+.dock{display:none}
+@media(max-width:1019px){
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:10px;
+   padding:9px 14px;background:var(--gold);border-top:var(--out);text-decoration:none;color:var(--ink)}
+ .dock img{width:38px;height:38px;border-radius:9px;border:var(--out)}
+ /* The title must stay on one line; wrapped, it triples the bar's height
+    and shoves the Get button off the thumb's reach. */
+ .dock span{min-width:0}
+ .dock b,.dock small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dock b{font-size:.9rem;line-height:1.2}
+ .dock small{font-size:.76rem;color:#5e4a12}
+ /* The mobile rule above sets .abtn to width:100%; inside the bar that
+    starves the title, so pin this one to its own content. */
+ .dock .abtn{flex:none;width:auto;margin-left:auto;padding:9px 20px;font-size:1.15rem;box-shadow:var(--pop-sm);background:#fff}
+ .dock span{flex:1}
+ .main{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../public/stick-war-legacy-icon.png" alt="" /><span>Stick<i>War</i>Mod</span></a>
+    <ul class="tnav">
+      <li><a class="on" href="#">Mod APK</a></li>
+      <li><a href="#">Mod Menu</a></li>
+      <li><a href="#">Original APK</a></li>
+      <li><a href="#">Stick War 3</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <!-- Daylight Inamorta: the icon's sky-burst, rolling hills and the Order
+       marching out. Bold black outlines to match the game's stick art. -->
+  <svg class="hero__hills" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M0 76 L120 44 L250 78 L380 40 L520 84 L660 48 L800 88 L940 52 L1080 86 L1200 56 L1200 150 L0 150Z" fill="#2a93c9"/>
+    <path d="M0 104 L150 82 L300 110 L450 84 L600 114 L760 88 L920 118 L1070 92 L1200 116 L1200 150 L0 150Z" fill="#7cb342"/>
+    <path d="M0 126 L1200 118 L1200 150 L0 150Z" fill="#5d8f2f"/>
+    <g fill="#141414">
+      <g transform="translate(110 126)">
+        <circle cx="0" cy="-44" r="9"/><rect x="-3.4" y="-36" width="6.8" height="25" rx="3"/>
+        <path d="M-1 -11 L-10 11 l6 2.6 L0 -2 l4.4 10.6 L10 11 L1 -11z"/>
+        <rect x="0" y="-33" width="19" height="6" rx="2.8" transform="rotate(-36 0 -30)"/>
+        <path d="M14 -48 l26 -26 4.4 4.6 -26 26z" fill="#dfe7ea" stroke="#141414" stroke-width="2"/>
+      </g>
+      <g transform="translate(214 130)">
+        <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+        <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L14 8 L1 -10z"/>
+        <rect x="-19" y="-32" width="21" height="5.6" rx="2.6"/>
+        <path d="M19 -56 q13 15 0 30" stroke="#8a5a14" stroke-width="4.6" fill="none"/>
+        <rect x="-3" y="-44" width="27" height="3.2" rx="1.6" fill="#dfe7ea" stroke="#141414" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(318 124)">
+        <circle cx="0" cy="-46" r="9.6"/><rect x="-3.8" y="-38" width="7.6" height="27" rx="3.4"/>
+        <path d="M-1 -11 L-12 12 l6.4 2.6 L0 -2 l5 12 L12 12 L1 -11z"/>
+        <rect x="-22" y="-39" width="17" height="29" rx="5" fill="#2a93c9" stroke="#141414" stroke-width="3"/>
+        <rect x="15" y="-76" width="4" height="80" rx="2" fill="#8a5a14"/>
+        <path d="M17 -87 l7 14 -14 0z" fill="#dfe7ea" stroke="#141414" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(448 118) scale(1.5)">
+        <circle cx="0" cy="-42" r="11"/><rect x="-6.6" y="-33" width="13.2" height="25" rx="5"/>
+        <path d="M-2 -8 L-12 12 l6.6 2.6 L0 -1 l5.4 13 L12 12 L2 -8z"/>
+        <rect x="3" y="-30" width="20" height="7" rx="3.4" transform="rotate(-24 3 -27)"/>
+        <rect x="19" y="-57" width="9" height="29" rx="4" transform="rotate(16 23 -42)" fill="#8a5a14" stroke="#141414" stroke-width="2"/>
+      </g>
+      <g opacity=".85">
+        <g transform="translate(1000 122) scale(.92)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="-21" y="-32" width="21" height="5.6" rx="2.6"/>
+        </g>
+        <g transform="translate(1084 126) scale(.84)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="-24" y="-35" width="24" height="5.6" rx="2.6"/>
+        </g>
+        <g transform="translate(1152 122) scale(.76)">
+          <circle cx="0" cy="-40" r="8.4"/><rect x="-3.2" y="-33" width="6.4" height="23" rx="2.8"/>
+          <path d="M-1 -10 L-9 10 l5.4 2.4 L0 -2 l3.8 9.6 L9 10 L1 -10z"/>
+          <rect x="0" y="-46" width="22" height="5" rx="2.4" transform="rotate(-28 0 -44)"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="#">Home</a></li><li>Stick War: Legacy</li></ol>
+
+    <div class="appcard">
+      <img class="icon" src="../public/stick-war-legacy-icon.png" alt="Stick War: Legacy" />
+      <div class="appmeta">
+        <h1 class="title">Stick War Legacy Mod APK v2026.1.3056</h1>
+        <p class="by">Max Games Studios · Strategy · 100,000,000+ installs</p>
+        <ul class="tags">
+          <li class="tag tag--mod">Mod</li>
+          <li class="tag tag--off">Offline</li>
+          <li class="tag tag--root">No root</li>
+          <li class="tag tag--size">130 MB</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="modbar"><b>MOD</b><span>Mod Menu · Unlimited Gems · Gold &amp; Money · 999 Army · Unlimited Chests</span></p>
+
+    <p class="lede">Download the latest version of Stick War Legacy Mod APK for Android. This build unlocks the Mod Menu, unlimited gems, gold and money, and 999 army units from your first battle.</p>
+
+    <dl class="hud">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 6 .9-4.4 4.2 1 6-5.6-3-5.6 3 1-6L3 8.9 9 8z"/></svg></span><div><dt>Version</dt><dd>2026.1.3056</dd></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v5H4zm0 7h16v9H4z"/></svg></span><div><dt>Size</dt><dd>130 MB</dd></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h10v16H7z"/></svg></span><div><dt>Android</dt><dd>7.0+</dd></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6z"/></svg></span><div><dt>Virus scan</dt><dd>0 / 65</dd></div></li>
+    </dl>
+
+    <div class="cta">
+      <a class="abtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 18v2h16v-2"/></svg>Download APK</a>
+      <a class="abtn abtn--w" href="#">Mod Menu version</a>
+      <small>Updated 9 December 2026 · tested on a real phone · 0/65 on VirusTotal</small>
+    </div>
+  </div>
+</section>
+
+<section class="contents">
+  <div class="wrap">
+    <nav class="toc">
+      <div class="toc__hd"><h2>On this page</h2><span></span></div>
+      <ol>
+        <li><a href="#">App info</a></li>
+        <li><a href="#">What the mod unlocks</a></li>
+        <li><a href="#">Which version to pick</a></li>
+        <li><a href="#">Original vs Mod</a></li>
+        <li><a href="#">Mod working proof</a></li>
+        <li><a href="#">Is it a hack?</a></li>
+        <li><a href="#">About the game</a></li>
+        <li><a href="#">What's new</a></li>
+        <li><a href="#">How to install</a></li>
+        <li><a href="#">Older versions</a></li>
+        <li><a href="#">Is it safe?</a></li>
+        <li><a href="#">Pros and cons</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<main class="main">
+  <div class="wrap">
+    <section class="sec">
+      <p>Stick War Legacy Mod APK is a modified version of Stick War: Legacy, the stickman strategy game by Max Games Studios. The original game has more than 100 million installs on Google Play. This mod removes the grind, so you get gems, gold and upgrade points without spending real money.</p>
+      <ul class="chips">
+        <li><a class="chip" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l3 6-9 12L3 9z"/></svg></span>Unlimited Gems</a></li>
+        <li><a class="chip chip--b" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v4H4zm2 6h12v8H6z"/></svg></span>Mod Menu</a></li>
+        <li><a class="chip chip--w" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg></span>99,999 Gold</a></li>
+        <li><a class="chip chip--b" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6h-6zM5 10h14v12H5z"/></svg></span>999 Army</a></li>
+        <li><a class="chip" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h18v12H3z"/></svg></span>Unlimited Chests</a></li>
+        <li><a class="chip chip--w" href="#"><span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 5-9 5-9-5z"/></svg></span>All Skins</a></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div class="sec__hd"><h2>What the mod unlocks</h2></div>
+      <p>The mod changes how resources work in the game. You keep the same campaign, units and modes as the original, but you never run short of gems, gold or upgrade points.</p>
+      <div class="unitgrid">
+        <article class="unit">
+          <span class="unit__badge"><svg viewBox="0 0 24 24" fill="#141414"><path d="M4 6h16v4H4zm2 6h12v8H6z"/></svg></span>
+          <h3>Mod Menu</h3>
+          <p>A floating menu inside the game lets you switch God Mode, One Hit, free chests and instant victory on or off.</p>
+        </article>
+        <article class="unit">
+          <span class="unit__badge"><svg viewBox="0 0 24 24" fill="#141414"><path d="M6 3h12l3 6-9 12L3 9z"/></svg></span>
+          <h3>Unlimited gems &amp; gold</h3>
+          <p>Gems go up when you spend them instead of going down. Gold mining in battle also stays topped up, so you never wait for miners.</p>
+        </article>
+        <article class="unit">
+          <span class="unit__badge"><svg viewBox="0 0 24 24" fill="#141414"><path d="M12 2l3 6 6 .9-4.4 4.2 1 6-5.6-3-5.6 3 1-6L3 8.9 9 8z"/></svg></span>
+          <h3>999 army, 99999 gold</h3>
+          <p>Each battle starts with 99,999 gold and the army limit raised to 999 units. The fastest way to clear Hard and Insane.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__hd"><h2>App info</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Detail</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><th>App name</th><td>Stick War: Legacy</td></tr>
+            <tr><th>Package name</th><td>com.maxgames.stickwarlegacy</td></tr>
+            <tr><th>Developer</th><td>Max Games Studios</td></tr>
+            <tr><th>Latest version</th><td>2026.1.3056</td></tr>
+            <tr><th>Size</th><td>130 MB</td></tr>
+            <tr><th>Requires</th><td>Android 7.0+, 2 GB RAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">Stick War: Legacy is a trademark of Max Games Studios. This site is not affiliated with or endorsed by Max Games Studios.</div></footer>
+
+<a class="dock" href="#">
+  <img src="../public/stick-war-legacy-icon.png" alt="" />
+  <span><b>Stick War Legacy Mod APK</b><small>v2026.1.3056 · 130 MB</small></span>
+  <span class="abtn">Get</span>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import { legal } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const t = legal[locale].about;
+---
+
+<BaseLayout title={t.metaTitle} description={t.description}>
+  <PageHead
+    title={t.title}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: t.crumb },
+    ]}
+  />
+
+  <div class="wrap body">
+    <section class="prose">
+      {t.intro.map((para) => <p set:html={para} />)}
+    </section>
+
+    <Section title={t.checks.title} id="checks">
+      <ul class="changes">
+        {t.checks.items.map((item) => <li set:html={item} />)}
+      </ul>
+    </Section>
+
+    <Section title={t.not.title} id="not">
+      <p class="note" set:html={t.not.body} />
+    </Section>
+
+    <Section title={t.contact.title} id="contact">
+      <p class="note" set:html={t.contact.body} />
+    </Section>
+  </div>
+</BaseLayout>

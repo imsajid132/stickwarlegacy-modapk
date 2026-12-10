@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import {
+  LOCALES, LOCALE_TAGS, localeOf, localised, neutralPath,
+} from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Any JSON-LD blocks to drop into <head>. */
+  schema?: unknown[];
+}
+
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
+
+/* The card a link to this page shows in a chat or a post. One image for the
+   whole site: the pages share a subject, and a per-page card would be a
+   picture of the same game either way. Facebook and X both want an absolute
+   address, so it is resolved against the site. */
+const ogImage = new URL('/stick-war-legacy-art.png', Astro.site ?? 'https://example.com').href;
+
+const locale = localeOf(Astro.url.pathname);
+const t = ui[locale];
+
+/* Every language's address for this same page, so a search engine can serve
+   the right one and knows the two are not duplicates of each other. The
+   x-default points at English, which is what an unmatched reader gets. */
+const bare = neutralPath(Astro.url.pathname);
+const alternates = LOCALES.map((l) => ({
+  hreflang: LOCALE_TAGS[l],
+  href: new URL(localised(bare, l), Astro.site ?? 'https://example.com').href,
+}));
+---
+
+<!doctype html>
+<html lang={LOCALE_TAGS[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:site_name" content="StickWar Mod" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="526" />
+    <meta property="og:image:height" content="296" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#101519" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/stick-war-legacy-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script is:inline>
+      // Runs before the first paint, so somebody who picked dark never gets a
+      // flash of the light page. Their own choice wins; with none stored, the
+      // device decides. Written inline on purpose: a bundled file would load
+      // too late to stop the flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.dataset.theme = 'dark';
+        } catch (e) {
+          /* storage blocked: the light theme stands */
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700;800&display=swap"
+    />
+
+    {
+      schema.map((block) => (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(block)}
+        />
+      ))
+    }
+  </head>
+  <body>
+    <a href="#main" class="skip">{t.skip}</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <!-- Page-level scripts land here so they stay inside <body>; an is:inline
+         script written in a page renders where it sits, which is after
+         </html> once the page is wrapped in this layout. -->
+    <slot name="scripts" />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--gold);
+    color: var(--accent-ink);
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    border-radius: 0 0 var(--r-sm) 0;
+  }
+  .skip:focus {
+    left: 0;
+  }
+</style>

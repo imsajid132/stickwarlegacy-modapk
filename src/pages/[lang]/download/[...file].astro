@@ -1,0 +1,19 @@
+---
+import { downloads } from '../../../data/downloads.ts';
+import DownloadPage from '../../../components/pages/DownloadPage.astro';
+import { LOCALES, DEFAULT_LOCALE } from '../../../i18n/config.ts';
+
+/* The same set of files, once per language that carries a prefix. Astro
+   allows a single rest parameter in a route, and [...file] is it, so the
+   language has to be a plain parameter here rather than part of one path. */
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l !== DEFAULT_LOCALE).flatMap((lang) =>
+    downloads.map((file) => ({
+      params: { lang, file: file.slug || undefined },
+      props: { file, locale: lang },
+    })),
+  );
+}
+---
+
+<DownloadPage file={Astro.props.file} locale={Astro.props.locale} />

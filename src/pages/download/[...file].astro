@@ -1,0 +1,16 @@
+---
+import { downloads } from '../../data/downloads.ts';
+import DownloadPage from '../../components/pages/DownloadPage.astro';
+import { DEFAULT_LOCALE } from '../../i18n/config.ts';
+
+/* One page per file in downloads.ts. The main Mod APK has an empty slug, so
+   it keeps the plain /download/ address every other page already links to. */
+export function getStaticPaths() {
+  return downloads.map((file) => ({
+    params: { file: file.slug || undefined },
+    props: { file },
+  }));
+}
+---
+
+<DownloadPage file={Astro.props.file} locale={DEFAULT_LOCALE} />

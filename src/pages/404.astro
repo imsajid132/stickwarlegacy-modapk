@@ -1,0 +1,64 @@
+---
+/* Astro serves this for any address that is not a page. It is a single
+   English page on purpose: a reader who mistyped a URL has no language
+   prefix to read a locale from, and guessing wrong would be worse than
+   plain English with the Indonesian home one click away. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE_NAME } from '../data/site.ts';
+import { downloads, downloadPath } from '../data/downloads.ts';
+import { files } from '../data/legal.ts';
+
+const popular = [
+  { label: 'Stick War Legacy Mod APK', href: '/' },
+  { label: 'Stick War Legacy Mod Menu APK', href: '/stick-war-legacy-mod-menu/' },
+  { label: 'Stick War: Legacy APK (original)', href: '/stick-war-legacy-apk/' },
+  { label: 'Stick War Saga Mod APK', href: '/stick-war-saga-mod-apk/' },
+];
+
+const fileLinks = downloads.map((d) => ({
+  label: files[d.slug].name,
+  href: downloadPath(d.slug),
+}));
+---
+
+<BaseLayout
+  title="Page not found (404)"
+  description={`That page is not on ${SITE_NAME}. Here are the download pages and guides people usually come here for.`}
+>
+  <PageHead
+    title="Page not found"
+    crumbs={[{ label: 'Home', href: '/' }, { label: '404' }]}
+  />
+
+  <div class="wrap body">
+    <section class="prose">
+      <p>
+        There is nothing at this address. The page may have been renamed, or the
+        link that brought you here may have a typo in it.
+      </p>
+    </section>
+
+    <section aria-labelledby="pages">
+      <div class="section-head"><h2 id="pages">Main pages</h2></div>
+      <ul class="others">
+        {popular.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="files">
+      <div class="section-head"><h2 id="files">Download pages</h2></div>
+      <ul class="others">
+        {fileLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="report">
+      <div class="section-head"><h2 id="report">Still stuck?</h2></div>
+      <p class="note">
+        If a link on this site brought you here, tell us on the{' '}
+        <a href="/contact/">Contact page</a> and we will fix it.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+/* One pill showing the language you are NOT reading, which takes you to the
+   same page in that language. A link, not a menu: with two languages a menu
+   is a click to reveal one option, and this works with no script at all.
+
+   On a phone the row is brand + theme + language + burger, so the control
+   has to stay the size of a single pill. The short code does that, and the
+   full name rides along for a screen reader. */
+import { LOCALES, LOCALE_NAMES, localeOf, localised, neutralPath } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const here = Astro.url.pathname;
+const locale = localeOf(here);
+const other = LOCALES.find((l) => l !== locale)!;
+const t = ui[locale];
+---
+
+<a
+  class="lang"
+  href={localised(neutralPath(here), other)}
+  lang={other}
+  hreflang={other}
+  title={`${t.language}: ${LOCALE_NAMES[other]}`}
+>
+  <span aria-hidden="true">{other.toUpperCase()}</span>
+  <span class="visually-hidden">{LOCALE_NAMES[other]}</span>
+</a>
+
+<style>
+  /* Same pill as the nav links and the theme button, so the row reads as one
+     set of controls rather than three different widgets. */
+  .lang {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 38px;
+    border: var(--out);
+    border-radius: var(--r-sm);
+    background: #fff;
+    box-shadow: var(--pop-sm);
+    color: var(--ink-900);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: transform .07s, box-shadow .07s;
+  }
+
+  .lang:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink-900); }
+  .lang:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink-900); }
+</style>

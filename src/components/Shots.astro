@@ -1,0 +1,153 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+/* Screenshot strip. Each shot opens full size in a <dialog>, which gives the
+   backdrop, the Escape key and focus trapping for free — no library, and it
+   still shows the pictures if the script never runs. */
+interface Props {
+  shots: { name: string; alt: string; caption?: string; w?: number; h?: number }[];
+  /** One per row on phones; two reads better for the wider landscape shots. */
+  cols?: 1 | 2;
+}
+
+const { shots, cols = 2 } = Astro.props;
+---
+
+<ul class={`shots shots--${cols}`}>
+  {shots.map((s) => (
+    <li>
+      <button class="shots__btn" type="button" data-full={`/screenshots/${s.name}-1200.webp`} data-alt={s.alt}>
+        <img
+          src={`/screenshots/${s.name}-600.webp`}
+          srcset={`/screenshots/${s.name}-600.webp 600w, /screenshots/${s.name}-1200.webp 1200w`}
+          sizes="(min-width: 760px) 540px, 92vw"
+          width={s.w ?? 1200}
+          height={s.h ?? 540}
+          loading="lazy"
+          decoding="async"
+          alt={s.alt}
+        />
+        <span class="shots__zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="M16 16l4 4M11 8v6M8 11h6" />
+          </svg>
+        </span>
+      </button>
+      {s.caption && <p class="shots__cap">{s.caption}</p>}
+    </li>
+  ))}
+</ul>
+
+<dialog class="shotbox" aria-label={t.screenshot}>
+  <form method="dialog">
+    <button class="shotbox__x" aria-label={t.close}>&times;</button>
+  </form>
+  <img alt="" />
+</dialog>
+
+<style>
+  .shots {
+    display: grid;
+    gap: 18px;
+    margin: 1.3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .shots--2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .shots__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: var(--out);
+    border-radius: var(--r-lg);
+    background: var(--ink-900);
+    box-shadow: var(--pop);
+    cursor: zoom-in;
+    overflow: hidden;
+    transition: transform .07s, box-shadow .07s;
+  }
+
+  .shots__btn:hover { transform: translate(1px, 1px); box-shadow: 4px 4px 0 var(--ink-900); }
+  .shots__btn img { width: 100%; height: auto; }
+
+  .shots__zoom {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: var(--out-2);
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink-900);
+  }
+
+  .shots__zoom svg { width: 16px; height: 16px; }
+
+  .shots__cap {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.89rem;
+    font-weight: 600;
+  }
+
+  .shotbox {
+    width: min(94vw, 1200px);
+    padding: 0;
+    border: var(--out);
+    border-radius: var(--r-lg);
+    background: var(--ink-900);
+    overflow: visible;
+  }
+
+  .shotbox::backdrop { background: rgba(20, 20, 20, .78); }
+  .shotbox img { width: 100%; height: auto; border-radius: 13px; }
+
+  .shotbox__x {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 42px;
+    height: 42px;
+    border: var(--out);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: var(--pop-sm);
+    color: var(--ink-900);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  // One dialog per Shots block; the buttons inside it swap the picture in.
+  document.querySelectorAll('.shots').forEach((list) => {
+    const box = list.nextElementSibling as HTMLDialogElement | null;
+    if (!box || box.tagName !== 'DIALOG') return;
+    const img = box.querySelector('img') as HTMLImageElement;
+
+    list.querySelectorAll<HTMLButtonElement>('.shots__btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.full ?? '';
+        img.alt = btn.dataset.alt ?? '';
+        box.showModal();
+      });
+    });
+
+    // Clicking the dark area around the picture closes it, the way a lightbox
+    // is expected to behave.
+    box.addEventListener('click', (e) => {
+      if (e.target === box) box.close();
+    });
+  });
+</script>

@@ -1,0 +1,178 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+
+/* One template, both languages. The default locale takes no prefix, so an
+   undefined param emits the English page at the address it always had, and
+   'id' emits the same page under /id/. */
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+
+/* Destructured into the same names the markup already used, so
+   switching language changes nothing below this line. */
+const {
+  page, facts, lede, infoTable, featureGroups,
+  menuVersions, menuVersionsNote, comparison, whatsNew,
+  deviceReqs, olderVersions, fixes, faqs, DOWNLOAD_URL, chrome,
+} = modmenu[locale];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Toc from '../../components/Toc.astro';
+import DataTable from '../../components/DataTable.astro';
+import VersionTable from '../../components/VersionTable.astro';
+import Faq from '../../components/Faq.astro';
+import Shots from '../../components/Shots.astro';
+import { modmenu } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Stick War Legacy Mod Menu APK',
+    operatingSystem: 'Android 7.0+',
+    applicationCategory: 'GameApplication',
+    softwareVersion: page.version,
+    fileSize: page.size,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+// Shorter than the headings themselves: the headings repeat the product name
+// and a contents list reads badly when every line opens the same way.
+---
+
+<BaseLayout
+  title={chrome.metaTitle}
+  description={chrome.metaDescription}
+  schema={schema}
+>
+  <Hero
+    title={page.title}
+    intro={page.intro}
+    developer={chrome.developer}
+    category={chrome.category}
+    badges={chrome.badges}
+    strip={[
+      { k: chrome.strip.version, v: page.version },
+      { k: chrome.strip.size, v: page.size },
+      { k: chrome.strip.key, v: chrome.keyValue },
+      { k: chrome.strip.options, v: chrome.optionsValue },
+    ]}
+    facts={facts}
+    cta={{ label: chrome.cta(page.size), href: DOWNLOAD_URL }}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: chrome.crumb },
+    ]}
+  />
+
+  <Toc items={chrome.toc} />
+
+  <div class="wrap body">
+    <section class="prose lede">
+      {lede.map((p) => <p>{p}</p>)}
+
+      <p class="chips-intro">{chrome.chipsIntro}</p>
+      <p class="chips">
+        {featureGroups.map((g, i) => (
+          <a class="chip-btn" href={`#feature-${i}`}>{g.name}</a>
+        ))}
+      </p>
+
+      <p set:html={chrome.ledeClosing} />
+    </section>
+
+    <Section title={chrome.h.info} id="info">
+      <DataTable head={chrome.tableHead} rows={infoTable} rowHeaders />
+    </Section>
+
+    <Section title={chrome.h.features} id="features">
+      <p class="note">{chrome.featuresIntro}</p>
+
+      <Shots
+        cols={1}
+        shots={[{ name: 'mod-menu-open', w: 1200, h: 535, ...chrome.menuShot }]}
+      />
+
+      <Shots shots={chrome.proofShots} />
+
+      <div class="cardgrid cardgrid--medal">
+        {featureGroups.map((g, i) => (
+          <article id={`feature-${i}`}>
+            <h3>{g.name}</h3>
+            <dl class="deflist">
+              {g.items.map((it) => (
+                <div>
+                  <dt>{it.term}:</dt>
+                  <dd>{it.desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section title={chrome.h.howto} id="howto">
+      <ol class="steps">
+        {chrome.howtoSteps.map((step) => <li set:html={step} />)}
+      </ol>
+      <p class="callout" set:html={chrome.howtoTip} />
+    </Section>
+
+    <Section title={chrome.h.menus} id="menus">
+      <p class="note">{chrome.menusIntro}</p>
+      <DataTable head={menuVersions.head} rows={menuVersions.rows} rowHeaders />
+      <p class="note">{menuVersionsNote}</p>
+    </Section>
+
+    <Section title={chrome.h.compare} id="compare">
+      <DataTable head={comparison.head} rows={comparison.rows} rowHeaders />
+    </Section>
+
+    <Section title={chrome.h.whatsNew(page.version)} id="new">
+      <ul class="changes">{whatsNew.map((c) => <li>{c}</li>)}</ul>
+    </Section>
+
+    <Section title={chrome.h.install} id="install">
+      <ol class="steps">
+        {chrome.installSteps(page.size).map((step) => <li set:html={step} />)}
+      </ol>
+    </Section>
+
+    <Section title={chrome.h.requirements} id="requirements">
+      <DataTable head={deviceReqs.head} rows={deviceReqs.rows} rowHeaders />
+      <p class="callout" set:html={chrome.requirementsNote} />
+    </Section>
+
+    <Section title={chrome.h.versions} id="versions">
+      <VersionTable head={olderVersions.head} rows={olderVersions.rows} />
+      <a class="btn btn--primary dl2" href={DOWNLOAD_URL}>
+        {chrome.cta(page.size)}
+      </a>
+    </Section>
+
+    <Section title={chrome.h.fixes} id="fixes">
+      <Faq items={fixes} />
+    </Section>
+
+    <Section title={chrome.h.faq} id="faq">
+      <Faq items={faqs} />
+    </Section>
+  </div>
+</BaseLayout>

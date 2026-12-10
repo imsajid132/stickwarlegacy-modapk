@@ -1,0 +1,126 @@
+---
+/* The download page itself. Both routes — the English one at /download/ and
+   the prefixed one under /id/ — render this, so the markup exists once.
+
+   The facts about a file come from downloads.ts, named once for the whole
+   site. The words around them come from the reader's language. */
+import type { DownloadFile } from '../../data/downloads.ts';
+import type { Locale } from '../../i18n/config.ts';
+import { localised } from '../../i18n/config.ts';
+import { ui } from '../../i18n/ui.ts';
+import { legal } from '../../data/content.ts';
+import { downloads, downloadPath } from '../../data/downloads.ts';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import DataTable from '../../components/DataTable.astro';
+import Faq from '../../components/Faq.astro';
+
+interface Props {
+  file: DownloadFile;
+  locale: Locale;
+}
+
+const { file, locale } = Astro.props;
+
+const t = legal[locale].download;
+const words = legal[locale].files[file.slug];
+
+const fileTable: [string, string][] = [
+  [t.rowFileName, file.fileName],
+  [t.rowVersion, file.version],
+  [t.rowSize, file.size],
+  ...words.rows,
+];
+
+// The other four files, so a reader who landed on the wrong one can cross over.
+const others = downloads
+  .filter((d) => d.slug !== file.slug)
+  .map((d) => ({
+    label: legal[locale].files[d.slug].name,
+    href: localised(downloadPath(d.slug), locale),
+  }));
+---
+
+<BaseLayout
+  title={t.titleWithSize(words.name, file.version, file.size)}
+  description={t.description(words.name, file.version)}
+>
+  <PageHead
+    title={t.title(words.name, file.version)}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: words.from.label, href: words.from.href },
+      { label: t.crumb },
+    ]}
+  />
+
+  <div class="wrap body">
+    <DataTable head={t.tableHead} rows={fileTable} rowHeaders />
+
+    <div class="dlbox">
+      <p
+        class="dlbox__count"
+        id="countdown"
+        data-seconds="5"
+        data-done={t.countdownDone}
+      >
+        {t.countdownBefore} <strong id="secs">5</strong> {t.countdownAfter}
+      </p>
+      <a class="btn btn--primary dlbox__btn" id="dlbtn" href={file.url} download>
+        {t.button(file.size)}
+      </a>
+    </div>
+
+    <Section title={t.install.title} id="install">
+      <ol class="steps">
+        {t.install.steps.map((step) => <li set:html={step} />)}
+      </ol>
+      <p class="note" set:html={t.install.fullSteps(words.from.href, words.from.label)} />
+    </Section>
+
+    <Section title={t.problems.title} id="problems">
+      <Faq items={t.problems.items} />
+      <a
+        class="btn report"
+        href={`${localised('/contact/', locale)}?file=${encodeURIComponent(file.fileName)}`}
+      >
+        {t.problems.report}
+      </a>
+    </Section>
+
+    <Section title={t.others.title} id="others">
+      <ul class="others">
+        {others.map((o) => (
+          <li><a href={o.href}>{o.label}</a></li>
+        ))}
+      </ul>
+    </Section>
+  </div>
+
+  <script is:inline slot="scripts">
+    // Counts down, then starts the file once. Written inline because it is the
+    // only script on this page and does not justify a bundle. The finished
+    // wording is written onto the element by the server, so it is already in
+    // the reader's language.
+    (function () {
+      var box = document.getElementById('countdown');
+      var out = document.getElementById('secs');
+      var btn = document.getElementById('dlbtn');
+      if (!box || !out || !btn) return;
+
+      var left = parseInt(box.getAttribute('data-seconds'), 10) || 5;
+      var timer = setInterval(function () {
+        left -= 1;
+        if (left > 0) {
+          out.textContent = String(left);
+          return;
+        }
+        clearInterval(timer);
+        box.textContent = box.getAttribute('data-done') || '';
+        if (btn.getAttribute('href') !== '#') btn.click();
+      }, 1000);
+    })();
+  </script>
+</BaseLayout>

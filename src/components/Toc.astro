@@ -1,0 +1,94 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+/* "On this page", sitting directly under the fold. Full width rather than in a
+   sidebar: it is the first thing a reader scrolling past the download button
+   wants, and on a phone a sidebar version would end up at the very bottom
+   where nobody sees it. */
+interface Props {
+  items: { id: string; label: string }[];
+  title?: string;
+}
+
+const { items, title = t.onThisPage } = Astro.props;
+---
+
+<section class="contents">
+  <div class="wrap">
+  <nav class="toc" aria-label={title}>
+    <div class="toc__hd">
+      <h2>{title}</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <ol>
+      {items.map((t) => (
+        <li><a href={`#${t.id}`}>{t.label}</a></li>
+      ))}
+    </ol>
+  </nav>
+  </div>
+</section>
+
+<style>
+  .contents { padding: 26px 0 6px; }
+
+  .toc {
+    border: var(--out);
+    border-radius: var(--r-lg);
+    background: var(--bg-raised);
+    box-shadow: var(--pop);
+    padding: 18px 18px 20px;
+  }
+
+  .toc__hd { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .toc__hd h2 { font-size: 1.7rem; }
+
+  /* A dashed game-menu rule running off to the right of the heading. */
+  .toc__hd span {
+    flex: 1;
+    height: 4px;
+    background: repeating-linear-gradient(90deg,
+      var(--ink-900) 0 8px, transparent 8px 16px);
+  }
+
+  .toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: t;
+  }
+
+  .toc li { counter-increment: t; min-width: 0; }
+
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .toc a::before {
+    content: counter(t);
+    flex: none;
+    width: 28px; height: 28px;
+    display: grid;
+    place-items: center;
+    border: var(--out);
+    border-radius: 50%;
+    background: var(--gold);
+    font-family: var(--font-head);
+    font-size: 1rem;
+  }
+
+  .toc a:hover { background: var(--gold-tint); color: var(--text); }
+</style>

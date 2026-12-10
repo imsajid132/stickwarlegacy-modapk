@@ -1,0 +1,116 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+interface Props {
+  pros: string[];
+  cons: string[];
+}
+const { pros, cons } = Astro.props;
+---
+
+<div class="pc">
+  <div class="pc__col pc__col--pro">
+    <h3>{t.pros}</h3>
+    <ul>
+      {
+        pros.map((p) => (
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{p}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="pc__col pc__col--con">
+    <h3>{t.cons}</h3>
+    <ul>
+      {
+        cons.map((c) => (
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>{c}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .pc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.1rem;
+  }
+  @media (max-width: 680px) {
+    .pc {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pc__col {
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--bg-raised);
+    border: var(--out);
+    border-radius: var(--r-md);
+    border-top-width: 3px;
+  }
+  .pc__col--pro {
+    border-top-color: var(--green);
+  }
+  .pc__col--con {
+    border-top-color: var(--red);
+  }
+
+  h3 {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .pc__col--pro h3 {
+    color: var(--green);
+  }
+  .pc__col--con h3 {
+    color: var(--red);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  li + li {
+    margin-top: 0.55rem;
+  }
+  li svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 0.22rem;
+  }
+  .pc__col--pro svg {
+    color: var(--green);
+  }
+  .pc__col--con svg {
+    color: var(--red);
+  }
+</style>

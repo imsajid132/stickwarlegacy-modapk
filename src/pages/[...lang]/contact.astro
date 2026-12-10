@@ -1,0 +1,153 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import { legal } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const t = legal[locale].contact;
+const f = t.form;
+
+// TODO: point this at your form handler (Formspree, Netlify Forms, your own
+// endpoint). Until then the form shows the e-mail address as the fallback.
+const FORM_ACTION = '';
+---
+
+<BaseLayout title={t.metaTitle} description={t.description}>
+  <PageHead
+    title={t.title}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: t.crumb },
+    ]}
+  />
+
+  <div class="wrap body">
+    <section class="prose">
+      <p>{t.intro}</p>
+      <p set:html={t.emailLine} />
+    </section>
+
+    <Section title={f.title} id="form">
+      <form class="form" method="post" action={FORM_ACTION || undefined}>
+        <p class="field">
+          <label for="name">{f.name} <span class="req">{f.required}</span></label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+        </p>
+
+        <p class="field">
+          <label for="email">{f.email} <span class="req">{f.required}</span></label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+        </p>
+
+        <p class="field">
+          <label for="topic">{f.topic}</label>
+          <select id="topic" name="topic">
+            {t.topics.map((topic) => <option value={topic}>{topic}</option>)}
+          </select>
+        </p>
+
+        <p class="field">
+          <label for="file">{f.fileField}</label>
+          <input id="file" name="file" type="text" placeholder={f.filePlaceholder} />
+          <span class="hint" set:html={f.fileHint} />
+        </p>
+
+        <p class="field">
+          <label for="device">{f.device} <span class="opt">{f.optional}</span></label>
+          <input id="device" name="device" type="text" placeholder={f.devicePlaceholder} />
+        </p>
+
+        <p class="field">
+          <label for="message">{f.message} <span class="req">{f.required}</span></label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </p>
+
+        <button class="btn btn--primary" type="submit">{f.submit}</button>
+        {!FORM_ACTION && <span class="hint hint--inline">{f.noHandler}</span>}
+      </form>
+    </Section>
+
+    <Section title={t.before.title} id="before">
+      <div class="callouts">
+        {t.before.items.map((item) => <p class="callout" set:html={item} />)}
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* The form is the only one on the site, so its styling lives with it
+     rather than in the global sheet. */
+  .form {
+    max-width: 560px;
+    margin-top: 1.2rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  label {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .req,
+  .opt {
+    margin-left: 0.3rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .req { color: var(--gold); }
+  .opt { color: var(--text-faint); }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.62rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--bg-sunken);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  textarea { resize: vertical; }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 1px;
+    border-color: var(--sky);
+  }
+
+  .hint {
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+  .hint--inline {
+    display: inline-block;
+    margin-left: 0.8rem;
+  }
+</style>

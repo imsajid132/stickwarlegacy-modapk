@@ -1,0 +1,174 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+
+/* One template, both languages. The default locale takes no prefix, so an
+   undefined param emits the English page at the address it always had, and
+   'id' emits the same page under /id/. */
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+
+/* Destructured into the same names the markup already used, so
+   switching language changes nothing below this line. */
+const {
+  page, facts, lede, infoTable, filePicker, signature, olderVersions,
+  whatYouGet, pros, cons, prices, comparison, faqs,
+  DOWNLOAD_URL, DOWNLOAD_OLD_URL, chrome,
+} = original[locale];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Shots from '../../components/Shots.astro';
+import Toc from '../../components/Toc.astro';
+import DataTable from '../../components/DataTable.astro';
+import VersionTable from '../../components/VersionTable.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Faq from '../../components/Faq.astro';
+import { original } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Stick War: Legacy',
+    operatingSystem: 'Android 10+',
+    applicationCategory: 'GameApplication',
+    softwareVersion: page.version,
+    fileSize: page.size,
+    author: { '@type': 'Organization', name: 'Max Games Studios' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '3000000' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+// Shorter than the headings themselves: the headings repeat the product name
+// and a contents list reads badly when every line opens the same way.
+---
+
+<BaseLayout
+  title={chrome.metaTitle}
+  description={chrome.metaDescription}
+  schema={schema}
+>
+  <Hero
+    title={page.title}
+    intro={page.intro}
+    developer={chrome.developer}
+    category={chrome.category}
+    badges={chrome.badges}
+    strip={[
+      { k: chrome.strip.version, v: page.version },
+      { k: chrome.strip.size, v: page.size },
+      { k: chrome.strip.format, v: chrome.formatValue },
+      { k: chrome.strip.android, v: chrome.androidValue },
+    ]}
+    facts={facts}
+    cta={{ label: chrome.cta(page.size), href: DOWNLOAD_URL }}
+    cta2={{ label: chrome.cta2, href: DOWNLOAD_OLD_URL }}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: chrome.crumb },
+    ]}
+  />
+
+  <Toc items={chrome.toc} />
+
+  <div class="wrap body">
+    <section class="prose">
+      {lede.map((p) => <p>{p}</p>)}
+      <p set:html={chrome.ledeClosing} />
+    </section>
+
+    <Section title={chrome.h.info} id="info">
+      <DataTable head={chrome.tableHead} rows={infoTable} rowHeaders />
+    </Section>
+
+    <Section title={chrome.h.which} id="which">
+      <p class="note">{chrome.whichIntro}</p>
+      <DataTable head={filePicker.head} rows={filePicker.rows} rowHeaders />
+      <p class="note" set:html={chrome.whichAfter} />
+    </Section>
+
+    <Section title={chrome.h.install} id="install">
+      <h3 class="sub">{chrome.subApk}</h3>
+      <ol class="steps">
+        {chrome.apkSteps.map((step) => <li set:html={step} />)}
+      </ol>
+
+      <h3 class="sub">{chrome.subXapk}</h3>
+      <ol class="steps">
+        {chrome.xapkSteps.map((step) => <li set:html={step} />)}
+      </ol>
+
+      <p class="callout" set:html={chrome.updateNote} />
+    </Section>
+
+    <Section title={chrome.h.verify} id="verify">
+      <p class="note">{chrome.verifyIntro}</p>
+      <DataTable head={chrome.checkHead} rows={signature} rowHeaders />
+
+      <Shots
+        cols={1}
+        shots={[{ name: 'original-playstore', w: 1200, h: 682, ...chrome.verifyShot }]}
+      />
+
+      <p class="note">{chrome.verifyAfter}</p>
+    </Section>
+
+    <Section title={chrome.h.versions} id="versions">
+      <VersionTable head={olderVersions.head} rows={olderVersions.rows} />
+    </Section>
+
+    <Section title={chrome.h.features} id="features">
+      <dl class="deflist">
+        {whatYouGet.map((f) => (
+          <div>
+            <dt>{f.term}:</dt>
+            <dd>{f.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section title={chrome.h.proscons} id="proscons">
+      <ProsCons pros={pros} cons={cons} />
+    </Section>
+
+    <Section title={chrome.h.prices} id="prices">
+      <p class="note">{chrome.pricesIntro}</p>
+      <DataTable head={prices.head} rows={prices.rows} rowHeaders />
+      <Shots cols={1} shots={[{ name: 'iap-shop', ...chrome.pricesShot }]} />
+      <p class="note" set:html={chrome.pricesAfter} />
+    </Section>
+
+    <Section title={chrome.h.platforms} id="platforms">
+      <div class="callouts">
+        {chrome.platforms.map((c) => <p class="callout" set:html={c} />)}
+      </div>
+    </Section>
+
+    <Section title={chrome.h.compare} id="compare">
+      <DataTable head={comparison.head} rows={comparison.rows} rowHeaders />
+      <p class="note" set:html={chrome.compareAfter} />
+    </Section>
+
+    <Section title={chrome.h.faq} id="faq">
+      <Faq items={faqs} />
+      <p class="note" set:html={chrome.faqAfter} />
+    </Section>
+  </div>
+</BaseLayout>

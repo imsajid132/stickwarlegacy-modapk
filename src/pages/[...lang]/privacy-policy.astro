@@ -1,0 +1,75 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import { legal } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+import { LAST_UPDATED } from '../../data/site.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const t = legal[locale].privacy;
+const c = t.collect;
+---
+
+<BaseLayout title={t.metaTitle} description={t.description}>
+  <PageHead
+    title={t.title}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: t.crumb },
+    ]}
+    updated={LAST_UPDATED}
+  />
+
+  <div class="wrap body">
+    <section class="prose">
+      <p>{t.intro}</p>
+    </section>
+
+    <Section title={c.title} id="collect">
+      <dl class="deflist">
+        <div>
+          <dt>{c.form.term}</dt>
+          <dd>{c.form.desc}</dd>
+        </div>
+        {c.usage && (
+          <div>
+            <dt>{c.usage.term}</dt>
+            <dd>{c.usage.desc}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{c.cookies.term}</dt>
+          <dd>{c.cookies.desc}</dd>
+        </div>
+      </dl>
+      <p class="note">{c.note}</p>
+    </Section>
+
+    <Section title={t.use.title} id="use">
+      <ul class="changes">
+        {t.use.items.map((item) => <li set:html={item} />)}
+      </ul>
+    </Section>
+
+    <Section title={t.adsense.title} id="ads">
+      <div class="prose">
+        {t.adsense.body.map((para) => <p set:html={para} />)}
+      </div>
+    </Section>
+
+    {t.sections.map((s) => (
+      <Section title={s.title} id={s.id}>
+        <p class="note" set:html={s.note} />
+      </Section>
+    ))}
+  </div>
+</BaseLayout>

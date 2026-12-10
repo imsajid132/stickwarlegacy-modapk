@@ -1,0 +1,97 @@
+---
+import { localeOf } from '../i18n/config.ts';
+import { ui } from '../i18n/ui.ts';
+
+const t = ui[localeOf(Astro.url.pathname)];
+interface Props {
+  head: string[];
+  rows: string[][];
+  /**
+   * Where each row's download button points. Leave it out and the table is
+   * information only, with no download column at all: that is the honest
+   * shape while every older build would hand the reader the current file.
+   * Pass it again once the older files are hosted one by one.
+   */
+  href?: string;
+  label?: string;
+}
+const { head, rows, href, label = t.download } = Astro.props;
+---
+
+<div class="scroller">
+  <table>
+    <thead>
+      <tr>{head.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            {row.map((cell, i) =>
+              i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+            )}
+            {href && <td><a class="mini" href={href}>{label}</a></td>}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroller {
+    overflow-x: auto;
+    margin-top: 1.1rem;
+    border: var(--out);
+    border-radius: var(--r-lg);
+    background: var(--bg-raised);
+    box-shadow: var(--pop);
+  }
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  th,
+  td {
+    padding: 0.68rem 0.9rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border-soft);
+  }
+  thead th {
+    background: var(--ink-900);
+    color: var(--gold);
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: var(--out);
+  }
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody td {
+    color: var(--text-muted);
+  }
+  tbody tr:nth-child(even) { background: var(--page); }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .mini {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: var(--r-pill);
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mini:hover {
+    background: color-mix(in srgb, var(--gold) 14%, transparent);
+  }
+</style>

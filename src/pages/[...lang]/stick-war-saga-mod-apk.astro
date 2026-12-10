@@ -1,0 +1,167 @@
+---
+import { LOCALES, DEFAULT_LOCALE, localised } from '../../i18n/config.ts';
+
+/* One template, both languages. The default locale takes no prefix, so an
+   undefined param emits the English page at the address it always had, and
+   'id' emits the same page under /id/. */
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+
+/* Destructured into the same names the markup already used, so
+   switching language changes nothing below this line. */
+const {
+  page, facts, lede, infoTable, features, whereItWorks, accountRisk,
+  about, gameModes, nations, comparison, whatsNew, faqs, DOWNLOAD_URL, chrome,
+} = saga[locale];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Toc from '../../components/Toc.astro';
+import DataTable from '../../components/DataTable.astro';
+import Shots from '../../components/Shots.astro';
+import Faq from '../../components/Faq.astro';
+import { saga } from '../../data/content.ts';
+import { ui } from '../../i18n/ui.ts';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Stick War Saga Mod APK',
+    operatingSystem: 'Android 7.0+',
+    applicationCategory: 'GameApplication',
+    softwareVersion: page.version,
+    fileSize: page.size,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+// Shorter than the headings themselves: the headings repeat the product name
+// and a contents list reads badly when every line opens the same way.
+---
+
+<BaseLayout
+  title={chrome.metaTitle}
+  description={chrome.metaDescription}
+  schema={schema}
+>
+  <Hero
+    title={page.title}
+    intro={page.intro}
+    developer={chrome.developer}
+    category={chrome.category}
+    badges={chrome.badges}
+    strip={[
+      { k: chrome.strip.version, v: page.version },
+      { k: chrome.strip.size, v: page.size },
+      { k: chrome.strip.android, v: chrome.androidValue },
+      { k: chrome.strip.scan, v: chrome.scanValue },
+    ]}
+    facts={facts}
+    cta={{ label: chrome.cta, href: DOWNLOAD_URL }}
+    crumbs={[
+      { label: ui[locale].home, href: localised('/', locale) },
+      { label: chrome.crumb },
+    ]}
+  />
+
+  <Toc items={chrome.toc} />
+
+  <div class="wrap body">
+    <section class="prose">{lede.map((p) => <p>{p}</p>)}</section>
+
+    <Section title={chrome.h.info} id="info">
+      <DataTable head={chrome.tableHead} rows={infoTable} rowHeaders />
+    </Section>
+
+    <Section title={chrome.h.features} id="features">
+      <p class="note">{chrome.featuresIntro}</p>
+      <div class="cardgrid">
+        {features.map((f) => (
+          <article>
+            <h3>{f.name}</h3>
+            {f.body && <p>{f.body}</p>}
+            {f.items && (
+              <dl class="deflist">
+                {f.items.map((it) => (
+                  <div>
+                    <dt>{it.term}:</dt>
+                    <dd>{it.desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section title={chrome.h.where} id="where">
+      <DataTable head={whereItWorks.head} rows={whereItWorks.rows} rowHeaders />
+      <p class="callout callout--warn">
+        <strong>{chrome.riskLabel}</strong> {accountRisk}
+      </p>
+    </Section>
+
+    <Section title={chrome.h.about} id="about">
+      <div class="prose">{about.map((p) => <p>{p}</p>)}</div>
+
+      <Shots
+        cols={1}
+        shots={[{ name: 'saga-battle', w: 1200, h: 673, ...chrome.aboutShot }]}
+      />
+    </Section>
+
+    <Section title={chrome.h.modes} id="modes">
+      <dl class="deflist">
+        {gameModes.map((m) => (
+          <div>
+            <dt>{m.term}:</dt>
+            <dd>{m.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section title={chrome.h.nations} id="nations">
+      <DataTable head={nations.head} rows={nations.rows} rowHeaders />
+
+      <Shots cols={1} shots={chrome.nationShots} />
+    </Section>
+
+    <Section title={chrome.h.compare} id="compare">
+      <DataTable head={comparison.head} rows={comparison.rows} rowHeaders />
+      <p class="note" set:html={chrome.compareAfter} />
+    </Section>
+
+    <Section title={chrome.h.whatsNew(page.version)} id="new">
+      <ul class="changes">{whatsNew.map((c) => <li>{c}</li>)}</ul>
+    </Section>
+
+    <Section title={chrome.h.install} id="install">
+      <ol class="steps">
+        {chrome.installSteps(page.size).map((step) => <li set:html={step} />)}
+      </ol>
+      <p class="callout" set:html={chrome.updateNote} />
+      <a class="btn btn--primary dl2" href={DOWNLOAD_URL}>{chrome.cta}</a>
+    </Section>
+
+    <Section title={chrome.h.faq} id="faq">
+      <Faq items={faqs} />
+    </Section>
+  </div>
+</BaseLayout>
