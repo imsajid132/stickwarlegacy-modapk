@@ -274,6 +274,13 @@ code {
   text-decoration: none;
   cursor: pointer;
   transition: transform .07s, box-shadow .07s;
+
+  /* The body's line-height (1.62) is meant for paragraphs. On this display
+     face it left every button about 20px taller than its own letters, so
+     the box looked stretched and half empty. 1.15 matches the face's real
+     height: no slack on one line, and the long Saga button's two lines
+     still clear each other. */
+  line-height: 1.15;
 }
 
 .btn:hover { color: var(--btn-fg); }
@@ -393,7 +400,10 @@ code {
 .prose strong { color: var(--text); font-weight: 700; }
 
 .body { padding-top: 1.8rem; padding-bottom: 3rem; }
-.body > section + section { margin-top: 2.6rem; }
+/* Between every block, not only between sections: the download page's table
+   and download box are direct children of .body too, and the section after
+   them used to sit flush against them. */
+.body > * + * { margin-top: 2.6rem; }
 
 .note {
   margin-top: 0.5rem;
