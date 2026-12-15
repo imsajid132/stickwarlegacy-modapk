@@ -1,0 +1,3 @@
+# Authorised sellers of ad space on this site (IAB ads.txt).
+# Anything served from a seller not listed here is not ours.
+google.com, pub-6796963336117936, DIRECT, f08c47fec0942fa0
