@@ -339,7 +339,7 @@ export const files: Record<
     rows: [
       ['Mod', 'Emas dan mana tanpa batas, pemanggilan unit gratis, Mod Menu'],
       ['Membutuhkan', 'Android 7.0+'],
-      ['Pemindaian virus', '0/65 di VirusTotal'],
+      ['Pemindaian virus', '0/58 di VirusTotal'],
     ],
   },
 };

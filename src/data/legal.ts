@@ -352,7 +352,7 @@ export const files: Record<
     rows: [
       ['Mod', 'Unlimited gold and mana, free unit summons, Mod Menu'],
       ['Requires', 'Android 7.0+'],
-      ['Virus scan', '0/65 on VirusTotal'],
+      ['Virus scan', '0/58 on VirusTotal'],
     ],
   },
 };

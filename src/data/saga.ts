@@ -1,22 +1,22 @@
 export const DOWNLOAD_URL = '/download/saga/';
 
 export const page = {
-  title: 'Stick War Saga Mod APK v2026.5.8168 (Stick War 3: Unlimited Gold, Mod Menu)',
-  version: '2026.5.8168',
-  size: '250 MB',
+  title: 'Stick War Saga Mod APK v2026.5.8267 (Stick War 3: Unlimited Gold, Mod Menu)',
+  version: '2026.5.8267',
+  size: '252 MB',
   intro:
     'Download the latest Stick War: Saga Mod APK, also called Stick War 3 Mod APK. This build gives you unlimited gold and mana, free unit summons and a Mod Menu for campaign and AI battles.',
 };
 
 export const facts = [
-  { label: 'Version', value: '2026.5.8168 (latest)' },
+  { label: 'Version', value: '2026.5.8267 (latest)' },
   { label: 'Developer', value: 'Max Games Studios' },
-  { label: 'Size', value: '250 MB' },
+  { label: 'Size', value: '252 MB' },
   { label: 'Requires', value: 'Android 7.0 or higher' },
   { label: 'Google Play installs', value: '10,000,000+' },
   { label: 'Mod works in', value: 'Campaign, practice vs AI, 7 Deadly Nights' },
-  { label: 'Updated', value: '10 December 2026' },
-  { label: 'Virus scan', value: '0/65 on VirusTotal' },
+  { label: 'Updated', value: '11 December 2026' },
+  { label: 'Virus scan', value: '0/58 on VirusTotal' },
 ];
 
 export const lede = [
@@ -30,13 +30,13 @@ export const infoTable: [string, string][] = [
   ['Package name', 'com.maxgames.stickwar3'],
   ['Developer', 'Max Games Studios'],
   ['Category', 'Strategy'],
-  ['Latest version', '2026.5.8168'],
-  ['Size', '250 MB'],
+  ['Latest version', '2026.5.8267'],
+  ['Size', '252 MB'],
   ['Requires', 'Android 7.0+'],
   ['Mod features', 'Unlimited Gold, Unlimited Mana, Mod Menu, Unlock All'],
   ['Google Play rating', '4.6 stars, 10M+ installs'],
   ['Age rating', '7+ (mild violence)'],
-  ['Last updated', '10 December 2026'],
+  ['Last updated', '11 December 2026'],
 ];
 
 
@@ -152,17 +152,17 @@ export const faqs: { q: string; a: string }[] = [
 
 /** The wording held in the page template. */
 export const chrome = {
-  metaTitle: 'Stick War Saga Mod APK v2026.5.8168 (Unlimited Gold)',
+  metaTitle: 'Stick War Saga Mod APK v2026.5.8267 (Unlimited Gold)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Saga Mod APK v2026.5.8168, the Stick War 3 mod with unlimited gold and mana, free unit summons and a Mod Menu. Install steps inside.',
+    'Stick War Saga Mod APK v2026.5.8267, the Stick War 3 mod with unlimited gold and mana, free unit summons and a Mod Menu. Install steps inside.',
   developer: 'Max Games Studios',
   category: 'Strategy',
   badges: ['Unlimited Gold', 'Unlimited Mana', 'Mod Menu', 'Unlock All'],
   strip: { version: 'Version', size: 'Size', android: 'Android', scan: 'Virus scan' },
   androidValue: '7.0+',
-  scanValue: '0/65',
+  scanValue: '0/58',
   cta: 'Download Stick War Saga Mod APK',
   crumb: 'Stick War Saga',
   toc: [

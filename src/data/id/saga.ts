@@ -3,22 +3,22 @@
 export const DOWNLOAD_URL = '/id/download/saga/';
 
 export const page = {
-  title: 'Stick War Saga Mod APK v2026.5.8168 (Stick War 3: Emas Tanpa Batas, Mod Menu)',
-  version: '2026.5.8168',
-  size: '250 MB',
+  title: 'Stick War Saga Mod APK v2026.5.8267 (Stick War 3: Emas Tanpa Batas, Mod Menu)',
+  version: '2026.5.8267',
+  size: '252 MB',
   intro:
     'Unduh Stick War: Saga Mod APK terbaru, yang juga disebut Stick War 3 Mod APK. Build ini memberimu emas dan mana tanpa batas, pemanggilan unit gratis serta Mod Menu untuk campaign dan pertempuran melawan AI.',
 };
 
 export const facts = [
-  { label: 'Versi', value: '2026.5.8168 (terbaru)' },
+  { label: 'Versi', value: '2026.5.8267 (terbaru)' },
   { label: 'Pengembang', value: 'Max Games Studios' },
-  { label: 'Ukuran', value: '250 MB' },
+  { label: 'Ukuran', value: '252 MB' },
   { label: 'Membutuhkan', value: 'Android 7.0 atau lebih baru' },
   { label: 'Instalasi Google Play', value: '10.000.000+' },
   { label: 'Mod bekerja di', value: 'Campaign, latihan lawan AI, 7 Deadly Nights' },
-  { label: 'Diperbarui', value: '10 Desember 2026' },
-  { label: 'Pemindaian virus', value: '0/65 di VirusTotal' },
+  { label: 'Diperbarui', value: '11 Desember 2026' },
+  { label: 'Pemindaian virus', value: '0/58 di VirusTotal' },
 ];
 
 export const lede = [
@@ -32,13 +32,13 @@ export const infoTable: [string, string][] = [
   ['Nama paket', 'com.maxgames.stickwar3'],
   ['Pengembang', 'Max Games Studios'],
   ['Kategori', 'Strategi'],
-  ['Versi terbaru', '2026.5.8168'],
-  ['Ukuran', '250 MB'],
+  ['Versi terbaru', '2026.5.8267'],
+  ['Ukuran', '252 MB'],
   ['Membutuhkan', 'Android 7.0+'],
   ['Fitur mod', 'Emas Tanpa Batas, Mana Tanpa Batas, Mod Menu, Unlock All'],
   ['Rating Google Play', '4,6 bintang, 10 juta+ pemasangan'],
   ['Rating usia', '7+ (kekerasan ringan)'],
-  ['Terakhir diperbarui', '10 Desember 2026'],
+  ['Terakhir diperbarui', '11 Desember 2026'],
 ];
 
 export const features: { name: string; body?: string; items?: { term: string; desc: string }[] }[] = [
@@ -153,17 +153,17 @@ export const faqs: { q: string; a: string }[] = [
 
 /** Kata-kata di templat halaman; bentuknya mengikuti ../saga.ts. */
 export const chrome = {
-  metaTitle: 'Stick War Saga Mod APK v2026.5.8168 (Emas Tanpa Batas)',
+  metaTitle: 'Stick War Saga Mod APK v2026.5.8267 (Emas Tanpa Batas)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Saga Mod APK v2026.5.8168, mod Stick War 3 dengan emas dan mana tanpa batas, pemanggilan unit gratis dan Mod Menu.',
+    'Stick War Saga Mod APK v2026.5.8267, mod Stick War 3 dengan emas dan mana tanpa batas, pemanggilan unit gratis dan Mod Menu.',
   developer: 'Max Games Studios',
   category: 'Strategi',
   badges: ['Emas Tanpa Batas', 'Mana Tanpa Batas', 'Mod Menu', 'Unlock All'],
   strip: { version: 'Versi', size: 'Ukuran', android: 'Android', scan: 'Pemindaian virus' },
   androidValue: '7.0+',
-  scanValue: '0/65',
+  scanValue: '0/58',
   cta: 'Unduh Stick War Saga Mod APK',
   crumb: 'Stick War Saga',
   toc: [

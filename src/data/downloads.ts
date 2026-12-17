@@ -37,10 +37,10 @@ export const downloads: DownloadFile[] = [
   },
   {
     slug: 'saga',
-    version: '2026.5.8168',
-    size: '250 MB',
-    fileName: 'stick-war-3-mod_2026.5.8168-an1.com.apk',
-    url: 'https://github.com/imsajid132/Stick-War-Saga-Mod-APK/releases/download/Stick-War-Saga-Mod-APK/stick-war-3-mod_2026.5.8168-an1.com.apk',
+    version: '2026.5.8267',
+    size: '252 MB',
+    fileName: 'stick-war-3-mod_2026.5.8267-an1.com.apk',
+    url: 'https://github.com/imsajid132/Stick-War-Saga-Mod-APK/releases/download/Stick-War-Saga-Mod-APK/stick-war-3-mod_2026.5.8267-an1.com.apk',
   },
 
 {
