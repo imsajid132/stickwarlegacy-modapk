@@ -10,29 +10,29 @@
 export const DOWNLOAD_URL = '/id/download/';
 
 export const game = {
-  title: 'Stick War Legacy Mod APK v2026.1.3056 (Mod Menu, Gems Tanpa Batas, 999 Pasukan)',
+  title: 'Stick War Legacy Mod APK v2026.1.3473 (Mod Menu, Gems Tanpa Batas, 999 Pasukan)',
   shortTitle: 'Stick War Legacy Mod APK',
-  version: '2026.1.3056',
+  version: '2026.1.3473',
   developer: 'Max Games Studios',
-  size: '130 MB',
-  updated: '9 Desember 2026',
+  size: '112 MB',
+  updated: '16 Desember 2026',
   intro:
     'Stick War Legacy Mod APK (Gems Tanpa Batas) adalah versi modifikasi dari game strategi stickman buatan Max Games Studios yang pertama rilis pada Januari 2016. Kamu memimpin Order Empire menjelajahi Inamorta, menambang emas, melatih Swordwrath, Archidon, Spearton, Magikill dan Giant, lalu menghancurkan patung musuh untuk merebut wilayah baru. Kamu bisa mengendalikan satu unit saja atau menggerakkan seluruh pasukan dalam formasi lewat Classic Campaign, Endless Deads, Tournament dan Missions mingguan. Mod ini mempertahankan gaya gambar dan kontrol sentuh aslinya, tetapi menghapus grinding yang lambat, sehingga kamu bisa menyusun pasukan apa pun sejak pertempuran pertama.',
 };
 
 export const quickFacts: { label: string; value: string }[] = [
-  { label: 'Versi', value: '2026.1.3056 (versi terbaru)' },
+  { label: 'Versi', value: '2026.1.3473 (versi terbaru)' },
   { label: 'Pengembang', value: 'Max Games Studios' },
   { label: 'Instalasi Google Play', value: '100.000.000+' },
   {
     label: 'Fitur mod',
     value: 'Mod Menu, Gems Tanpa Batas, Emas dan Uang Tanpa Batas, 999 Pasukan, Peti Tanpa Batas',
   },
-  { label: 'Ukuran', value: '130 MB' },
+  { label: 'Ukuran', value: '112 MB' },
   { label: 'Membutuhkan', value: 'Android 7.0 atau lebih baru, RAM 2 GB' },
-  { label: 'Diperbarui', value: '9 Desember 2026' },
+  { label: 'Diperbarui', value: '16 Desember 2026' },
   { label: 'Bisa offline', value: 'Ya' },
-  { label: 'Pemindaian virus', value: '0/66 deteksi di VirusTotal' },
+  { label: 'Pemindaian virus', value: '0/65 deteksi di VirusTotal' },
 ];
 
 export const lede = [
@@ -49,8 +49,8 @@ export const infoTable: { detail: string; value: string }[] = [
   { detail: 'Pengembang', value: 'Max Games Studios' },
   { detail: 'Kategori', value: 'Strategi' },
   { detail: 'Pertama rilis', value: '31 Januari 2016' },
-  { detail: 'Versi terbaru', value: '2026.1.3056' },
-  { detail: 'Ukuran', value: '130 MB' },
+  { detail: 'Versi terbaru', value: '2026.1.3473' },
+  { detail: 'Ukuran', value: '112 MB' },
   { detail: 'Membutuhkan', value: 'Android 7.0+, RAM 2 GB' },
   { detail: 'Perlu root', value: 'Tidak' },
   {
@@ -224,7 +224,8 @@ export const whatsNew: string[] = [
 export const olderVersions = {
   head: ['Versi', 'Ukuran', 'Tanggal rilis'],
   rows: [
-    ['2026.1.3056 (terbaru)', '130 MB', 'Des 2026'],
+    ['2026.1.3473 (terbaru)', '112 MB', 'Des 2026'],
+    ['2026.1.3056', '130 MB', 'Des 2026'],
     ['2026.1.2874', '199 MB', 'Des 2026'],
     ['2026.1.2478', '103 MB', 'Nov 2026'],
     ['2026.1.1761', '102 MB', 'Nov 2026'],
@@ -234,7 +235,7 @@ export const olderVersions = {
 
 export const safety = {
   title: 'Apakah Stick War Legacy Mod APK aman?',
-  body: 'Kami memindai setiap file di VirusTotal sebelum mengunggahnya. Versi saat ini menunjukkan 0 deteksi dari 66 mesin pemindai.',
+  body: 'Kami memindai setiap file di VirusTotal sebelum mengunggahnya. Versi saat ini menunjukkan 0 deteksi dari 65 mesin pemindai.',
   after:
     'Simpanan mod tidak tersinkron ke Google Play Games, jadi cadangkan dulu progresmu sebelum berganti ponsel.',
 };
@@ -297,21 +298,21 @@ export const faqs: { q: string; a: string }[] = [
  *  samping, semua heading, paragraf pembuka tiap bagian, serta alt dan
  *  keterangan tangkapan layar. Bentuknya mengikuti ../homepage.ts. */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod APK v2026.1.3056 (Gems Tanpa Batas)',
+  metaTitle: 'Stick War Legacy Mod APK v2026.1.3473 (Gems Tanpa Batas)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod APK v2026.1.3056 dengan Mod Menu, gems dan emas tanpa batas, serta 999 pasukan. Gratis, offline, tanpa root.',
+    'Stick War Legacy Mod APK v2026.1.3473 dengan Mod Menu, gems dan emas tanpa batas, serta 999 pasukan. Gratis, offline, tanpa root.',
   category: 'Strategi',
   modLine: 'Mod Menu, Gems Tanpa Batas, Emas dan Uang, 999 Pasukan, Peti Tanpa Batas',
   badges: { mod: 'Mod', offline: 'Offline', noRoot: 'Tanpa root' },
   strip: { version: 'Versi', size: 'Ukuran', android: 'Android', scan: 'Pemindaian virus' },
   androidValue: '7.0+',
-  scanValue: '0/66',
+  scanValue: '0/65',
   ctaDownload: (size: string) => `Unduh APK (${size})`,
   cta2: 'Versi Mod Menu',
   bandNote: (updated: string) =>
-    `Diperbarui ${updated} · diuji di ponsel sungguhan · 0/66 di VirusTotal`,
+    `Diperbarui ${updated} · diuji di ponsel sungguhan · 0/65 di VirusTotal`,
   toc: [
     { id: 'info', label: 'Info aplikasi' },
     { id: 'unlocks', label: 'Apa yang dibuka' },
@@ -394,9 +395,9 @@ export const chrome = {
     '<strong>Error &ldquo;Aplikasi tidak terpasang&rdquo;:</strong> hapus versi Play Store, kosongkan 300 MB penyimpanan lalu unduh ulang filenya. Kalau masih gagal, pilih versi lama di bawah.',
   ],
   safetyShot: {
-    alt: 'Laporan VirusTotal untuk stick-war-legacy-mod_2026.1.3056 menunjukkan 0 deteksi dari 66 mesin',
+    alt: 'Laporan VirusTotal untuk stick-war-legacy-mod_2026.1.3473 menunjukkan 0 deteksi dari 65 mesin',
     caption:
-      'VirusTotal: 0 deteksi dari 66 mesin pemindai. File 129,95 MB, SHA-256 berawalan 3b675cace1b53c55f.',
+      'VirusTotal: 0 deteksi dari 65 mesin pemindai. File 111,74 MB, SHA-256 berawalan ebae41546b1e6d2a.',
   },
   dockCta: 'Unduh',
 };

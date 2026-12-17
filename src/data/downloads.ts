@@ -16,10 +16,10 @@ export interface DownloadFile {
 export const downloads: DownloadFile[] = [
   {
     slug: '',
-    version: '2026.1.3056',
-    size: '130 MB',
-    fileName: 'stick-war-legacy-mod_2026.1.3056_an1.com.1.apk',
-    url: 'https://github.com/imsajid132/Stick-War-Legacy-Mod-APK/releases/download/Stick-War-Legacy-Mod-APK/stick-war-legacy-mod_2026.1.3056_an1.com.1.apk',
+    version: '2026.1.3473',
+    size: '112 MB',
+    fileName: 'stick-war-legacy-mod_2026.1.3473_an1.com.apk',
+    url: 'https://github.com/imsajid132/Stick-War-Legacy-Mod-APK/releases/download/Stick-War-Legacy-Mod-APK/stick-war-legacy-mod_2026.1.3473_an1.com.apk',
   },
   {
     slug: 'mod-menu',
