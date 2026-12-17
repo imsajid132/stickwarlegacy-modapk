@@ -315,16 +315,16 @@ export const files: Record<
     rows: [
       ['Mod', 'Mod Menu, Unlimited Gems, Gold and Money, 999 Army'],
       ['Requires', 'Android 7.0+'],
-      ['Virus scan', '0/65 on VirusTotal'],
+      ['Virus scan', '0/61 on VirusTotal'],
     ],
   },
   'mod-menu': {
     name: 'Stick War Legacy Mod Menu APK',
     from: { label: 'Stick War Legacy Mod Menu APK', href: '/stick-war-legacy-mod-menu/' },
     rows: [
-      ['Mod', 'God Mode, One Hit, unit spawner, unlimited gems, free shopping'],
-      ['Requires', 'Android 7.0+'],
-      ['Virus scan', '0/65 on VirusTotal'],
+      ['Mod', 'God Mode, One Hit Kill, unit spawner, gems and gold, auto buy'],
+      ['Requires', 'Android 7.1+, 64-bit'],
+      ['Virus scan', '59 of 60 engines clean; 1 flags the signing key'],
     ],
   },
   original: {

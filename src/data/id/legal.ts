@@ -302,16 +302,16 @@ export const files: Record<
     rows: [
       ['Mod', 'Mod Menu, Gems Tanpa Batas, Emas dan Uang, 999 Pasukan'],
       ['Membutuhkan', 'Android 7.0+'],
-      ['Pemindaian virus', '0/65 di VirusTotal'],
+      ['Pemindaian virus', '0/61 di VirusTotal'],
     ],
   },
   'mod-menu': {
     name: 'Stick War Legacy Mod Menu APK',
     from: { label: 'Stick War Legacy Mod Menu APK', href: '/id/stick-war-legacy-mod-menu/' },
     rows: [
-      ['Mod', 'God Mode, One Hit, unit spawner, gems tanpa batas, belanja gratis'],
-      ['Membutuhkan', 'Android 7.0+'],
-      ['Pemindaian virus', '0/65 di VirusTotal'],
+      ['Mod', 'God Mode, One Hit Kill, unit spawner, gems dan emas, auto buy'],
+      ['Membutuhkan', 'Android 7.1+, 64-bit'],
+      ['Pemindaian virus', '59 dari 60 mesin bersih; 1 menandai kunci penandatanganan'],
     ],
   },
   original: {

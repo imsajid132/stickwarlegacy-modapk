@@ -32,7 +32,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: 'Membutuhkan', value: 'Android 7.0 atau lebih baru, RAM 2 GB' },
   { label: 'Diperbarui', value: '16 Desember 2026' },
   { label: 'Bisa offline', value: 'Ya' },
-  { label: 'Pemindaian virus', value: '0/65 deteksi di VirusTotal' },
+  { label: 'Pemindaian virus', value: '0/61 deteksi di VirusTotal' },
 ];
 
 export const lede = [
@@ -308,11 +308,11 @@ export const chrome = {
   badges: { mod: 'Mod', offline: 'Offline', noRoot: 'Tanpa root' },
   strip: { version: 'Versi', size: 'Ukuran', android: 'Android', scan: 'Pemindaian virus' },
   androidValue: '7.0+',
-  scanValue: '0/65',
+  scanValue: '0/61',
   ctaDownload: (size: string) => `Unduh APK (${size})`,
   cta2: 'Versi Mod Menu',
   bandNote: (updated: string) =>
-    `Diperbarui ${updated} · diuji di ponsel sungguhan · 0/65 di VirusTotal`,
+    `Diperbarui ${updated} · diuji di ponsel sungguhan · 0/61 di VirusTotal`,
   toc: [
     { id: 'info', label: 'Info aplikasi' },
     { id: 'unlocks', label: 'Apa yang dibuka' },

@@ -32,7 +32,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: 'Requires', value: 'Android 7.0 or higher, 2 GB RAM' },
   { label: 'Updated', value: '16 December 2026' },
   { label: 'Works offline', value: 'Yes' },
-  { label: 'Virus scan', value: '0/65 detections on VirusTotal' },
+  { label: 'Virus scan', value: '0/61 detections on VirusTotal' },
 ];
 
 export const lede = [
@@ -314,11 +314,11 @@ export const chrome = {
   badges: { mod: 'Mod', offline: 'Offline', noRoot: 'No root' },
   strip: { version: 'Version', size: 'Size', android: 'Android', scan: 'Virus scan' },
   androidValue: '7.0+',
-  scanValue: '0/65',
+  scanValue: '0/61',
   ctaDownload: (size: string) => `Download APK (${size})`,
   cta2: 'Mod Menu version',
   bandNote: (updated: string) =>
-    `Updated ${updated} · tested on a real phone · 0/65 on VirusTotal`,
+    `Updated ${updated} · tested on a real phone · 0/61 on VirusTotal`,
   toc: [
     { id: 'info', label: 'App info' },
     { id: 'unlocks', label: 'What it unlocks' },
