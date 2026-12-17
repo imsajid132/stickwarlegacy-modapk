@@ -1,21 +1,21 @@
 export const DOWNLOAD_URL = '/download/mod-menu/';
 
 export const page = {
-  title: 'Stick War Legacy Mod Menu APK v2026.1.3056 (God Mode, One Hit, No Key)',
-  version: '2026.1.3056',
-  size: '108 MB',
+  title: 'Stick War Legacy Mod Menu APK v2026.1.3473 (God Mode, One Hit, No Key)',
+  version: '2026.1.3473',
+  size: '89 MB',
   intro:
     'Download the Stick War Legacy Mod Menu APK and control the game from an in-game panel. Switch God Mode, One Hit, unit spawner, unlimited gems and free shopping on or off during any battle.',
 };
 
 export const facts = [
-  { label: 'Version', value: '2026.1.3056 (latest)' },
-  { label: 'Size', value: '108 MB' },
-  { label: 'Requires', value: 'Android 7.0+, 32-bit and 64-bit' },
+  { label: 'Version', value: '2026.1.3473 (latest)' },
+  { label: 'Size', value: '89 MB' },
+  { label: 'Requires', value: 'Android 7.1+, 64-bit only' },
   { label: 'Key needed', value: 'No' },
-  { label: 'Menu options', value: '15' },
-  { label: 'Updated', value: '10 December 2026' },
-  { label: 'Virus scan', value: '0/65 on VirusTotal' },
+  { label: 'Menu options', value: '20+ in 8 sections' },
+  { label: 'Updated', value: '18 December 2026' },
+  { label: 'Virus scan', value: '1/60 on VirusTotal' },
 ];
 
 export const lede = [
@@ -27,14 +27,14 @@ export const infoTable: [string, string][] = [
   ['App name', 'Stick War: Legacy (Mod Menu)'],
   ['Package name', 'com.maxgames.stickwarlegacy'],
   ['Developer', 'Max Games Studios'],
-  ['Latest version', '2026.1.3056'],
-  ['Size', '108 MB'],
-  ['Requires', 'Android 7.0+, 2 GB RAM'],
-  ['Architecture', 'arm64-v8a / armeabi-v7a'],
+  ['Latest version', '2026.1.3473'],
+  ['Size', '89 MB'],
+  ['Requires', 'Android 7.1+, 2 GB RAM'],
+  ['Architecture', 'arm64-v8a (64-bit only)'],
   ['Key or password', 'Not needed'],
   ['Root', 'Not needed'],
   ['Works offline', 'Yes'],
-  ['Last updated', '10 December 2026'],
+  ['Last updated', '18 December 2026'],
 ];
 
 
@@ -43,44 +43,56 @@ export const featureGroups: {
   items: { term: string; desc: string }[];
 }[] = [
   {
-    name: 'Resource options',
+    name: 'Profile and resources',
     items: [
-      { term: 'Unlimited gems', desc: 'your gem count stays full after every purchase.' },
-      { term: 'Unlimited gold', desc: 'gold refills in battle, so you never wait for miners.' },
-      { term: 'Free Shopping', desc: 'buys store items and gem packs at no cost.' },
-      { term: 'Free chests', desc: 'opens any chest without spending gems.' },
-      { term: 'Unlimited upgrade points', desc: 'upgrades every unit and spell to max level.' },
+      { term: 'Set Gems / Add Gems', desc: 'type any gem figure and add it to your account.' },
+      { term: 'Loot Box Hack', desc: 'set a loot box count, pick the item type and add it.' },
+      { term: 'Add Item', desc: 'adds a chosen item, such as a spell, by the amount you set.' },
+      { term: 'Auto Buy Items', desc: 'buys shop items for you instead of tapping each one.' },
     ],
   },
   {
-    name: 'Combat options',
+    name: 'Spawning units',
+    items: [
+      { term: 'Spawn Unit Menu', desc: 'pick any unit and drop 1 to 999 of them on the field, with a delay you set.' },
+      { term: 'Override Stats', desc: 'give the units you spawn your own health, damage and speed values.' },
+      { term: 'Equipment', desc: 'fits a spawned unit with a helm, weapon or quiver; the giant helm list alone holds 36.' },
+      { term: 'Call Armies', desc: 'puts a whole army on the field in one tap.' },
+    ],
+  },
+  {
+    name: 'Your side',
     items: [
       { term: 'God Mode', desc: 'your units take no damage.' },
-      { term: 'One Hit', desc: 'each attack kills the enemy unit it hits.' },
-      { term: 'Damage Multiplier', desc: 'raises your damage by a set amount.' },
-      { term: 'Click Victory', desc: 'wins the current battle instantly.' },
+      { term: 'One Hit Kill', desc: 'each of your attacks kills the unit it lands on.' },
+      { term: 'God Mode (Statue)', desc: 'the same protection for your statue.' },
+      { term: 'Show HP', desc: 'draws a health bar over every unit on the field.' },
     ],
   },
   {
-    name: 'Army options',
+    name: 'The enemy side',
     items: [
-      { term: 'Unit Spawner', desc: 'adds units to the field without training them.' },
-      { term: 'Unlimited Population', desc: 'removes the army cap, so you can field hundreds of units.' },
-      { term: 'Fast Build', desc: 'trains units and recharges spells with no wait.' },
+      { term: 'Can’t Attack', desc: 'stops the enemy from attacking.' },
+      { term: 'Run Speed / Attack Speed', desc: 'set how fast enemy units move and strike.' },
+      { term: 'Scale Unit', desc: 'changes the size of enemy units.' },
+      { term: 'Show Enemy Info', desc: 'puts the enemy’s stats on screen.' },
     ],
   },
   {
-    name: 'Speed options',
+    name: 'Custom spells',
     items: [
-      { term: 'Fast Attack', desc: 'your units attack faster.' },
-      { term: 'Fast Run', desc: 'your units cross the map faster.' },
+      { term: 'Archidon Rain', desc: 'an arrow storm with a damage figure you set.' },
+      { term: 'Turret', desc: 'places a turret; you set its damage and its range.' },
+      { term: 'Lightning Storm', desc: 'calls lightning down across the field.' },
     ],
   },
   {
-    name: 'Unlock options',
+    name: 'Game unlocks',
     items: [
-      { term: 'All skins', desc: 'unlocks every skin set, including Leaf, Ice, Lava and Vampire.' },
-      { term: 'All levels', desc: 'opens every Campaign and Missions level.' },
+      { term: 'Unlock All Skins', desc: 'opens every skin set in one tap.' },
+      { term: 'Unlock All Levels', desc: 'opens every Campaign and Missions level.' },
+      { term: 'Unlimited Upgrade Pts', desc: 'upgrade points stop running out.' },
+      { term: 'Fast Mining', desc: 'your miners bring gold in faster.' },
     ],
   },
 ];
@@ -98,7 +110,7 @@ export const menuVersions = {
 };
 
 export const menuVersionsNote =
-  'Our file is the VIP Mod Menu build and needs no key. If another menu asks for a key, the key usually sits in the uploader’s video description or on the download page.';
+  'Our file carries a full menu of its own: eight sections, more than twenty options, and no key to type. If a menu you find somewhere else asks for a key, that key usually sits in the uploader’s video description or on its download page.';
 
 export const comparison = {
   head: ['Feature', 'Original', 'Regular Mod APK', 'Mod Menu APK'],
@@ -123,7 +135,7 @@ export const whatsNew = [
 export const deviceReqs = {
   head: ['', 'Minimum', 'Recommended'],
   rows: [
-    ['Android', '7.0', '10 or newer'],
+    ['Android', '7.1', '10 or newer'],
     ['RAM', '2 GB', '4 GB'],
     ['Free storage', '1 GB', '2 GB'],
     ['CPU', '64-bit', '64-bit'],
@@ -133,7 +145,8 @@ export const deviceReqs = {
 export const olderVersions = {
   head: ['Version', 'Size', 'Date'],
   rows: [
-    ['2026.1.3056 (latest)', '108 MB', 'Dec 2026'],
+    ['2026.1.3473 (latest)', '89 MB', 'Dec 2026'],
+    ['2026.1.3056', '108 MB', 'Dec 2026'],
     ['2026.1.2874', '199 MB', 'Dec 2026'],
     ['2026.1.1761', '102 MB', 'Nov 2026'],
   ],
@@ -176,6 +189,10 @@ export const faqs: { q: string; a: string }[] = [
     a: 'Yes. You download and use every option for free.',
   },
   {
+    q: 'Why does my phone or my antivirus warn about this file?',
+    a: 'On VirusTotal, 59 of the 60 engines report our file clean. The one that does not is flagging the signature, not the app: a modded APK has to be signed again after it is changed, so it no longer carries the Play Store signature, and that engine labels any such file "testkey". Play Protect warns for the same reason, which is why the install steps tell you to tap More details, then Install anyway. If you would rather not take that on, play the original from the Play Store instead.',
+  },
+  {
     q: 'Does it work offline?',
     a: 'Yes. Campaign, Endless Deads and Tournament run without internet, and the menu works in all of them.',
   },
@@ -196,17 +213,17 @@ export const faqs: { q: string; a: string }[] = [
 /** The wording held in the page template, so the translated page is a
  *  translation of the whole page and not only of its tables. */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3056 (No Key)',
+  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3473 (No Key)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod Menu APK v2026.1.3056: God Mode, One Hit, free shopping and 15 options you switch on or off in game. No key needed.',
+    'Stick War Legacy Mod Menu APK v2026.1.3473: God Mode, One Hit Kill, unit spawner and 20+ options you switch on or off in game. No key needed.',
   developer: 'Max Games Studios',
   category: 'Strategy',
-  badges: ['God Mode', 'One Hit', 'No Key', '15 options'],
+  badges: ['God Mode', 'One Hit Kill', 'No Key', '20+ options'],
   strip: { version: 'Version', size: 'Size', key: 'Key', options: 'Options' },
   keyValue: 'None',
-  optionsValue: '15',
+  optionsValue: '20+',
   cta: (size: string) => `Download Mod Menu APK (${size})`,
   crumb: 'Mod Menu',
   toc: [
@@ -239,27 +256,33 @@ export const chrome = {
     fixes: 'Mod Menu not working? Fixes',
     faq: 'FAQ',
   },
-  featuresIntro: 'The menu groups its options by what they change.',
+  featuresIntro: 'The menu holds eight sections. Each one groups its options by what they change.',
   menuShot: {
-    alt: 'The Free Mods panel open over the Stick War Legacy main menu, with God Mode, One Hit, Infinite Gold, Infinite Troop, Fast Build, Auto Win and Auto Kill listed as toggles',
+    alt: 'The mod menu open over a Stick War Legacy battle, the Player Hack Menu showing God Mode, One Hit Kill, God Mode (Statue) and Show HP',
     caption:
-      'The menu itself. Player, Enemy, Battle, Resource and Settings down the left; the Feature tab lists God Mode, One Hit, Infinite Gold, Infinite Troop, Fast Build, Auto Win, Auto Kill, Show HP, Show Enemy Info and Moving Touch.',
+      'The menu itself, open mid-battle. Main, Settings and Guide across the top; under Main sit the eight sections, here with Player Hack Menu open — God Mode and God Mode (Statue) already on.',
   },
   proofShots: [
     {
-      name: 'gems-skins',
-      alt: 'Skins screen showing a gem balance of 1,342,177,280 with the Golden King skin equipped',
-      caption: 'Unlimited gems and all skins, switched on from the menu.',
+      name: 'menu-gems',
+      w: 1200,
+      h: 675,
+      alt: 'The spell shop with a balance of 8,925,500 gems and 10,500,000 gold, the mod menu open beside it',
+      caption: 'Gems and gold set from the menu — 8,925,500 and 10,500,000 — with Unlock All Skins one tap away.',
     },
     {
-      name: 'army-320',
-      alt: 'Battle with the unit counter reading 320 of 50',
-      caption: 'Unlimited Population: the counter reads 320/50.',
+      name: 'menu-army',
+      w: 1200,
+      h: 675,
+      alt: 'A Stick War Legacy battlefield filled with spawned units while the menu shows the Archidon Rain spell',
+      caption: 'Spawned units fill the field while Archidon Rain runs from the Custom Spell Menu.',
     },
     {
-      name: 'spells-shop',
-      alt: 'Spell shop with every spell available, paid for from the gem balance',
-      caption: 'Free Shopping: every spell in the shop.',
+      name: 'menu-units',
+      w: 1200,
+      h: 675,
+      alt: 'The unit picker listing Zombie Thrower, Zombie Runner, Zombie Kai, Spearton Atreyos, King and more',
+      caption: 'The unit picker: Zombie Thrower, Zombie Kai, Zombie Stone Giant, Spearton Atreyos, King. Pick one, then set how many.',
     },
   ],
   howtoSteps: [

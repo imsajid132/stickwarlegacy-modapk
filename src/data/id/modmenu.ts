@@ -3,21 +3,21 @@
 export const DOWNLOAD_URL = '/id/download/mod-menu/';
 
 export const page = {
-  title: 'Stick War Legacy Mod Menu APK v2026.1.3056 (God Mode, One Hit, Tanpa Key)',
-  version: '2026.1.3056',
-  size: '108 MB',
+  title: 'Stick War Legacy Mod Menu APK v2026.1.3473 (God Mode, One Hit, Tanpa Key)',
+  version: '2026.1.3473',
+  size: '89 MB',
   intro:
     'Unduh Stick War Legacy Mod Menu APK dan kendalikan game dari panel di dalam permainan. Nyalakan atau matikan God Mode, One Hit, unit spawner, gems tanpa batas dan belanja gratis kapan saja selama bertempur.',
 };
 
 export const facts = [
-  { label: 'Versi', value: '2026.1.3056 (terbaru)' },
-  { label: 'Ukuran', value: '108 MB' },
-  { label: 'Membutuhkan', value: 'Android 7.0+, 32-bit dan 64-bit' },
+  { label: 'Versi', value: '2026.1.3473 (terbaru)' },
+  { label: 'Ukuran', value: '89 MB' },
+  { label: 'Membutuhkan', value: 'Android 7.1+, hanya 64-bit' },
   { label: 'Perlu key', value: 'Tidak' },
-  { label: 'Pilihan menu', value: '15' },
-  { label: 'Diperbarui', value: '10 Desember 2026' },
-  { label: 'Pemindaian virus', value: '0/65 di VirusTotal' },
+  { label: 'Pilihan menu', value: '20+ dalam 8 bagian' },
+  { label: 'Diperbarui', value: '18 Desember 2026' },
+  { label: 'Pemindaian virus', value: '1/60 di VirusTotal' },
 ];
 
 export const lede = [
@@ -29,14 +29,14 @@ export const infoTable: [string, string][] = [
   ['Nama aplikasi', 'Stick War: Legacy (Mod Menu)'],
   ['Nama paket', 'com.maxgames.stickwarlegacy'],
   ['Pengembang', 'Max Games Studios'],
-  ['Versi terbaru', '2026.1.3056'],
-  ['Ukuran', '108 MB'],
-  ['Membutuhkan', 'Android 7.0+, RAM 2 GB'],
-  ['Arsitektur', 'arm64-v8a / armeabi-v7a'],
+  ['Versi terbaru', '2026.1.3473'],
+  ['Ukuran', '89 MB'],
+  ['Membutuhkan', 'Android 7.1+, RAM 2 GB'],
+  ['Arsitektur', 'arm64-v8a (hanya 64-bit)'],
   ['Key atau kata sandi', 'Tidak perlu'],
   ['Root', 'Tidak perlu'],
   ['Bisa offline', 'Ya'],
-  ['Terakhir diperbarui', '10 Desember 2026'],
+  ['Terakhir diperbarui', '18 Desember 2026'],
 ];
 
 export const featureGroups: {
@@ -44,44 +44,56 @@ export const featureGroups: {
   items: { term: string; desc: string }[];
 }[] = [
   {
-    name: 'Pilihan sumber daya',
+    name: 'Profil dan sumber daya',
     items: [
-      { term: 'Gems tanpa batas', desc: 'jumlah gems tetap penuh setelah setiap pembelian.' },
-      { term: 'Emas tanpa batas', desc: 'emas terisi ulang saat bertempur, jadi kamu tidak menunggu miner.' },
-      { term: 'Free Shopping', desc: 'membeli barang toko dan paket gem tanpa biaya.' },
-      { term: 'Peti gratis', desc: 'membuka peti apa pun tanpa memakai gems.' },
-      { term: 'Poin upgrade tanpa batas', desc: 'menaikkan setiap unit dan spell ke level maksimal.' },
+      { term: 'Set Gems / Add Gems', desc: 'ketik berapa pun jumlah gems lalu tambahkan ke akunmu.' },
+      { term: 'Loot Box Hack', desc: 'atur jumlah loot box, pilih jenis itemnya, lalu tambahkan.' },
+      { term: 'Add Item', desc: 'menambahkan item pilihanmu, misalnya spell, sebanyak yang kamu atur.' },
+      { term: 'Auto Buy Items', desc: 'membelikan item toko untukmu, tanpa mengetuk satu per satu.' },
     ],
   },
   {
-    name: 'Pilihan pertempuran',
+    name: 'Memunculkan unit',
     items: [
-      { term: 'God Mode', desc: 'unitmu tidak menerima kerusakan.' },
-      { term: 'One Hit', desc: 'setiap serangan langsung membunuh unit musuh yang kena.' },
-      { term: 'Damage Multiplier', desc: 'menaikkan kerusakan seranganmu sebesar nilai tertentu.' },
-      { term: 'Click Victory', desc: 'memenangkan pertempuran yang sedang berjalan seketika.' },
+      { term: 'Spawn Unit Menu', desc: 'pilih unit apa pun lalu turunkan 1 sampai 999 unit, dengan jeda yang kamu atur.' },
+      { term: 'Override Stats', desc: 'beri unit yang kamu munculkan nilai darah, damage dan kecepatan versimu sendiri.' },
+      { term: 'Equipment', desc: 'pasangkan helm, senjata atau quiver; daftar helm raksasanya saja ada 36.' },
+      { term: 'Call Armies', desc: 'menurunkan satu pasukan penuh ke medan dalam sekali ketuk.' },
     ],
   },
   {
-    name: 'Pilihan pasukan',
+    name: 'Pihakmu',
     items: [
-      { term: 'Unit Spawner', desc: 'menambah unit ke medan tanpa melatihnya.' },
-      { term: 'Unlimited Population', desc: 'menghapus batas pasukan, jadi kamu bisa menurunkan ratusan unit.' },
-      { term: 'Fast Build', desc: 'melatih unit dan mengisi ulang spell tanpa menunggu.' },
+      { term: 'God Mode', desc: 'unitmu tidak menerima damage.' },
+      { term: 'One Hit Kill', desc: 'setiap seranganmu membunuh unit yang terkena.' },
+      { term: 'God Mode (Statue)', desc: 'perlindungan yang sama untuk patungmu.' },
+      { term: 'Show HP', desc: 'menampilkan bar darah di atas setiap unit.' },
     ],
   },
   {
-    name: 'Pilihan kecepatan',
+    name: 'Pihak musuh',
     items: [
-      { term: 'Fast Attack', desc: 'unitmu menyerang lebih cepat.' },
-      { term: 'Fast Run', desc: 'unitmu menyeberangi peta lebih cepat.' },
+      { term: 'Can’t Attack', desc: 'membuat musuh berhenti menyerang.' },
+      { term: 'Run Speed / Attack Speed', desc: 'atur seberapa cepat unit musuh bergerak dan menyerang.' },
+      { term: 'Scale Unit', desc: 'mengubah ukuran unit musuh.' },
+      { term: 'Show Enemy Info', desc: 'menampilkan statistik musuh di layar.' },
     ],
   },
   {
-    name: 'Pilihan pembuka',
+    name: 'Spell buatan',
     items: [
-      { term: 'Semua skin', desc: 'membuka setiap set skin, termasuk Leaf, Ice, Lava dan Vampire.' },
-      { term: 'Semua level', desc: 'membuka setiap level Campaign dan Missions.' },
+      { term: 'Archidon Rain', desc: 'hujan panah dengan angka damage yang kamu atur.' },
+      { term: 'Turret', desc: 'memasang turret; kamu atur damage dan jangkauannya.' },
+      { term: 'Lightning Storm', desc: 'memanggil petir ke seluruh medan.' },
+    ],
+  },
+  {
+    name: 'Buka kunci game',
+    items: [
+      { term: 'Unlock All Skins', desc: 'membuka semua set skin sekali ketuk.' },
+      { term: 'Unlock All Levels', desc: 'membuka semua level Campaign dan Missions.' },
+      { term: 'Unlimited Upgrade Pts', desc: 'poin upgrade tidak pernah habis.' },
+      { term: 'Fast Mining', desc: 'minermu mengumpulkan emas lebih cepat.' },
     ],
   },
 ];
@@ -97,7 +109,7 @@ export const menuVersions = {
 };
 
 export const menuVersionsNote =
-  'File kami adalah build VIP Mod Menu dan tidak membutuhkan key. Kalau menu lain meminta key, biasanya key itu ada di deskripsi video pengunggahnya atau di halaman unduhannya.';
+  'File kami membawa menunya sendiri: delapan bagian, lebih dari dua puluh pilihan, dan tanpa key yang perlu diketik. Kalau menu lain meminta key, biasanya key itu ada di deskripsi video pengunggahnya atau di halaman unduhannya.';
 
 export const comparison = {
   head: ['Fitur', 'Asli', 'Mod APK biasa', 'Mod Menu APK'],
@@ -120,7 +132,7 @@ export const whatsNew = [
 export const deviceReqs = {
   head: ['', 'Minimum', 'Disarankan'],
   rows: [
-    ['Android', '7.0', '10 atau lebih baru'],
+    ['Android', '7.1', '10 atau lebih baru'],
     ['RAM', '2 GB', '4 GB'],
     ['Ruang kosong', '1 GB', '2 GB'],
     ['CPU', '64-bit', '64-bit'],
@@ -130,7 +142,8 @@ export const deviceReqs = {
 export const olderVersions = {
   head: ['Versi', 'Ukuran', 'Tanggal'],
   rows: [
-    ['2026.1.3056 (terbaru)', '108 MB', 'Des 2026'],
+    ['2026.1.3473 (terbaru)', '89 MB', 'Des 2026'],
+    ['2026.1.3056', '108 MB', 'Des 2026'],
     ['2026.1.2874', '199 MB', 'Des 2026'],
     ['2026.1.1761', '102 MB', 'Nov 2026'],
   ],
@@ -173,6 +186,10 @@ export const faqs: { q: string; a: string }[] = [
     a: 'Ya. Kamu bisa mengunduh dan memakai semua pilihannya secara gratis.',
   },
   {
+    q: 'Kenapa HP atau antivirus saya memberi peringatan untuk file ini?',
+    a: 'Di VirusTotal, 59 dari 60 mesin menyatakan file kami bersih. Satu yang tidak menandai tanda tangannya, bukan aplikasinya: APK mod harus ditandatangani ulang setelah diubah, jadi tanda tangannya bukan lagi tanda tangan Play Store, dan mesin itu memberi label "testkey" pada file mana pun yang seperti itu. Play Protect memberi peringatan karena alasan yang sama, makanya langkah pemasangan menyuruhmu mengetuk More details lalu Install anyway. Kalau kamu tidak nyaman dengan itu, mainkan saja versi aslinya dari Play Store.',
+  },
+  {
     q: 'Apakah bisa dipakai offline?',
     a: 'Bisa. Campaign, Endless Deads dan Tournament jalan tanpa internet, dan menunya bekerja di semuanya.',
   },
@@ -192,17 +209,17 @@ export const faqs: { q: string; a: string }[] = [
 
 /** Kata-kata di templat halaman; bentuknya mengikuti ../modmenu.ts. */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3056 (Tanpa Key)',
+  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3473 (Tanpa Key)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod Menu APK v2026.1.3056: God Mode, One Hit, belanja gratis dan 15 opsi yang bisa kamu nyalakan di dalam game. Tanpa key.',
+    'Stick War Legacy Mod Menu APK v2026.1.3473: God Mode, One Hit Kill, unit spawner dan 20+ opsi yang bisa kamu nyalakan di dalam game. Tanpa key.',
   developer: 'Max Games Studios',
   category: 'Strategi',
-  badges: ['God Mode', 'One Hit', 'Tanpa Key', '15 opsi'],
+  badges: ['God Mode', 'One Hit Kill', 'Tanpa Key', '20+ opsi'],
   strip: { version: 'Versi', size: 'Ukuran', key: 'Key', options: 'Opsi' },
   keyValue: 'Tidak ada',
-  optionsValue: '15',
+  optionsValue: '20+',
   cta: (size: string) => `Unduh Mod Menu APK (${size})`,
   crumb: 'Mod Menu',
   toc: [
@@ -235,27 +252,33 @@ export const chrome = {
     fixes: 'Mod Menu tidak jalan? Ini solusinya',
     faq: 'FAQ',
   },
-  featuresIntro: 'Menunya mengelompokkan opsi berdasarkan apa yang diubahnya.',
+  featuresIntro: 'Menunya punya delapan bagian. Masing-masing mengelompokkan opsi berdasarkan apa yang diubahnya.',
   menuShot: {
-    alt: 'Panel Free Mods terbuka di atas menu utama Stick War Legacy, dengan God Mode, One Hit, Infinite Gold, Infinite Troop, Fast Build, Auto Win dan Auto Kill sebagai tombol',
+    alt: 'Mod menu terbuka di atas pertempuran Stick War Legacy, Player Hack Menu menampilkan God Mode, One Hit Kill, God Mode (Statue) dan Show HP',
     caption:
-      'Menunya sendiri. Player, Enemy, Battle, Resource dan Settings di sisi kiri; tab Feature memuat God Mode, One Hit, Infinite Gold, Infinite Troop, Fast Build, Auto Win, Auto Kill, Show HP, Show Enemy Info dan Moving Touch.',
+      'Menunya sendiri, terbuka di tengah pertempuran. Main, Settings dan Guide di bagian atas; di bawah Main ada delapan bagiannya, di sini Player Hack Menu terbuka — God Mode dan God Mode (Statue) sudah menyala.',
   },
   proofShots: [
     {
-      name: 'gems-skins',
-      alt: 'Layar skin menunjukkan saldo gems 1.342.177.280 dengan skin Golden King terpasang',
-      caption: 'Gems tanpa batas dan semua skin, dinyalakan dari menunya.',
+      name: 'menu-gems',
+      w: 1200,
+      h: 675,
+      alt: 'Toko spell dengan saldo 8.925.500 gems dan 10.500.000 emas, mod menu terbuka di sampingnya',
+      caption: 'Gems dan emas diatur dari menunya — 8.925.500 dan 10.500.000 — dengan Unlock All Skins tinggal sekali ketuk.',
     },
     {
-      name: 'army-320',
-      alt: 'Pertempuran dengan penghitung unit menunjukkan 320 dari 50',
-      caption: 'Unlimited Population: penghitungnya menunjukkan 320/50.',
+      name: 'menu-army',
+      w: 1200,
+      h: 675,
+      alt: 'Medan pertempuran Stick War Legacy penuh unit yang dimunculkan sementara menunya menampilkan spell Archidon Rain',
+      caption: 'Unit yang dimunculkan memenuhi medan sementara Archidon Rain berjalan dari Custom Spell Menu.',
     },
     {
-      name: 'spells-shop',
-      alt: 'Toko spell dengan semua spell tersedia, dibayar dari saldo gems',
-      caption: 'Free Shopping: semua spell ada di toko.',
+      name: 'menu-units',
+      w: 1200,
+      h: 675,
+      alt: 'Pemilih unit memuat Zombie Thrower, Zombie Runner, Zombie Kai, Spearton Atreyos, King dan lainnya',
+      caption: 'Pemilih unitnya: Zombie Thrower, Zombie Kai, Zombie Stone Giant, Spearton Atreyos, King. Pilih satu, lalu atur jumlahnya.',
     },
   ],
   howtoSteps: [
