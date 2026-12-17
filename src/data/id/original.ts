@@ -6,14 +6,14 @@ export const DOWNLOAD_OLD_URL = '/id/download/original-old/';
 export const page = {
   title: 'Unduh Stick War: Legacy APK v2026.1.3480 (Asli, Versi Terbaru)',
   version: '2026.1.3480',
-  size: '137 MB',
+  size: '89 MB',
   intro:
     'Unduh Stick War: Legacy APK asli tanpa modifikasi dari Max Games Studios. Ini file yang sama dengan yang dipasang Google Play, dengan tanda tangan resmi dan tanpa perubahan apa pun.',
 };
 
 export const facts = [
   { label: 'Versi', value: '2026.1.3480 (terbaru)' },
-  { label: 'File', value: 'Bundel APKS, 137 MB' },
+  { label: 'File', value: 'XAPK, 89 MB' },
   { label: 'Membutuhkan', value: 'Android 10 atau lebih baru, 64-bit (ARM64)' },
   { label: 'APK lama', value: 'jalan di Android 7.0+' },
   { label: 'Google Play', value: '4,8 bintang, 100 juta+ pemasangan' },
@@ -31,7 +31,7 @@ export const infoTable: [string, string][] = [
   ['Pengembang', 'Max Games Studios (1004319 Alberta Ltd, Kanada)'],
   ['Kategori', 'Strategi'],
   ['Versi terbaru', '2026.1.3480'],
-  ['Tipe dan ukuran file', 'Bundel APKS, 137 MB'],
+  ['Tipe dan ukuran file', 'XAPK, 89 MB'],
   ['Membutuhkan', 'Android 10+, ARM64'],
   ['Bahasa', 'Inggris dan 46 lainnya'],
   ['Rating konten', 'Remaja (Google Play), 13+ (App Store)'],
@@ -42,7 +42,7 @@ export const infoTable: [string, string][] = [
 export const filePicker = {
   head: ['Ponselmu', 'File yang diunduh', 'Versi'],
   rows: [
-    ['Android 10 atau lebih baru, 64-bit', 'APKS (terbaru)', '2026.1.3480'],
+    ['Android 10 atau lebih baru, 64-bit', 'XAPK (terbaru)', '2026.1.3480'],
     ['Android 7.0 sampai 9', 'APK (lama)', '2026.1.2779 atau lebih lama'],
     ['Ponsel 32-bit', 'APK (lama)', '2026.1.2487 atau lebih lama'],
   ],
@@ -51,7 +51,7 @@ export const filePicker = {
 export const signature: [string, string][] = [
   ['Nama paket', 'com.maxgames.stickwarlegacy'],
   ['Tanda tangan sertifikat (MD5)', '962bb5db2056f0c065e14ed4bfdc3c75'],
-  ['SHA-256 file (v2026.1.3480)', '45badcde0b34a9fc93d4dc9b111f8970023f348fd82683395a153f631240b6d9'],
+  ['SHA-256 file (v2026.1.3480)', 'f31ca38ac597315055e12e99dbfe1cb1ebefda5371517febfee03e558a395401'],
 ];
 
 export const olderVersions = {
@@ -146,9 +146,9 @@ export const chrome = {
   category: 'Strategi',
   badges: ['File asli', 'Tanda tangan resmi', 'Tanpa perubahan'],
   strip: { version: 'Versi', size: 'Ukuran', format: 'Format', android: 'Android' },
-  formatValue: 'APKS',
+  formatValue: 'XAPK',
   androidValue: '10+',
-  cta: (size: string) => `Unduh APKS (${size})`,
+  cta: (size: string) => `Unduh XAPK (${size})`,
   cta2: 'APK lama untuk Android 7 sampai 9',
   crumb: 'APK Asli',
   toc: [
@@ -182,7 +182,7 @@ export const chrome = {
     faq: 'FAQ',
   },
   whichIntro:
-    'Versi-versi terbaru Stick War: Legacy dirilis sebagai bundel, bukan APK tunggal: satu paket yang memuat APK dasar plus bagian tambahan yang dibutuhkan ponselmu. File di sini berformat APKS, dan cara pasangnya persis sama seperti XAPK. Versi lama masih berupa APK tunggal. Pilih filenya sesuai versi Android kamu.',
+    'Versi-versi terbaru Stick War: Legacy dirilis sebagai XAPK: satu paket yang memuat APK dasar plus bagian tambahan untuk tipe ponselmu. Versi lama masih berupa APK tunggal. Pilih filenya sesuai versi Android kamu.',
   whichAfter:
     'Untuk mengetahui versi Android kamu, buka <code>Setelan &gt; Tentang ponsel</code>. Untuk mengetahui 32-bit atau 64-bit, pasang aplikasi gratis seperti CPU-Z lalu lihat baris &ldquo;Kernel Architecture&rdquo;.',
   subApk: 'Memasang APK (Android 7 sampai 9)',
@@ -191,12 +191,12 @@ export const chrome = {
     'Izinkan aplikasi tidak dikenal: <code>Setelan &gt; Aplikasi &gt; Akses aplikasi khusus &gt; Pasang aplikasi tidak dikenal</code>, pilih peramban kamu lalu nyalakan <strong>Izinkan</strong>.',
     'Buka filenya dari Download lalu ketuk <strong>Pasang</strong>.',
   ],
-  subXapk: 'Memasang bundel APKS (Android 10 dan lebih baru)',
+  subXapk: 'Memasang XAPK (Android 10 dan lebih baru)',
   xapkSteps: [
-    'Unduh file APKS-nya.',
-    'Pasang pemasang split-APK gratis seperti SAI (Split APKs Installer).',
-    'Buka pemasangnya, pilih file APKS lalu ketuk <strong>Pasang</strong>.',
-    'Buka Stick War: Legacy. Kalau gamenya mengarahkan kamu ke Google Play, pasang sekali dari Google Play, lalu pakai APKS hanya untuk pembaruan berikutnya.',
+    'Unduh file XAPK-nya.',
+    'Pasang pemasang XAPK gratis seperti SAI (Split APKs Installer) atau APKPure.',
+    'Buka pemasangnya, pilih file XAPK lalu ketuk <strong>Pasang</strong>.',
+    'Buka Stick War: Legacy. Kalau gamenya mengarahkan kamu ke Google Play, pasang sekali dari Google Play, lalu pakai XAPK hanya untuk pembaruan berikutnya.',
   ],
   updateNote:
     '<strong>Untuk memperbarui:</strong> pasang file baru di atas yang lama tanpa mencopotnya. Progresmu tetap ada di ponsel.',

@@ -4,14 +4,14 @@ export const DOWNLOAD_OLD_URL = '/download/original-old/';
 export const page = {
   title: 'Stick War: Legacy APK v2026.1.3480 Download (Original, Latest Version)',
   version: '2026.1.3480',
-  size: '137 MB',
+  size: '89 MB',
   intro:
     'Download the original, unmodified Stick War: Legacy APK by Max Games Studios. This is the same file Google Play installs, with the official signature and no changes.',
 };
 
 export const facts = [
   { label: 'Version', value: '2026.1.3480 (latest)' },
-  { label: 'File', value: 'APKS bundle, 137 MB' },
+  { label: 'File', value: 'XAPK, 89 MB' },
   { label: 'Requires', value: 'Android 10 or higher, 64-bit (ARM64)' },
   { label: 'Older APK', value: 'runs on Android 7.0+' },
   { label: 'Google Play', value: '4.8 stars, 100M+ installs' },
@@ -29,7 +29,7 @@ export const infoTable: [string, string][] = [
   ['Developer', 'Max Games Studios (1004319 Alberta Ltd, Canada)'],
   ['Category', 'Strategy'],
   ['Latest version', '2026.1.3480'],
-  ['File type and size', 'APKS bundle, 137 MB'],
+  ['File type and size', 'XAPK, 89 MB'],
   ['Requires', 'Android 10+, ARM64'],
   ['Languages', 'English and 46 more'],
   ['Content rating', 'Teen (Google Play), 13+ (App Store)'],
@@ -40,7 +40,7 @@ export const infoTable: [string, string][] = [
 export const filePicker = {
   head: ['Your phone', 'File to download', 'Version'],
   rows: [
-    ['Android 10 or newer, 64-bit', 'APKS (latest)', '2026.1.3480'],
+    ['Android 10 or newer, 64-bit', 'XAPK (latest)', '2026.1.3480'],
     ['Android 7.0 to 9', 'APK (older)', '2026.1.2779 or older'],
     ['32-bit phone', 'APK (older)', '2026.1.2487 or older'],
   ],
@@ -50,7 +50,7 @@ export const filePicker = {
 export const signature: [string, string][] = [
   ['Package name', 'com.maxgames.stickwarlegacy'],
   ['Certificate signature (MD5)', '962bb5db2056f0c065e14ed4bfdc3c75'],
-  ['File SHA-256 (v2026.1.3480)', '45badcde0b34a9fc93d4dc9b111f8970023f348fd82683395a153f631240b6d9'],
+  ['File SHA-256 (v2026.1.3480)', 'f31ca38ac597315055e12e99dbfe1cb1ebefda5371517febfee03e558a395401'],
 ];
 
 export const olderVersions = {
@@ -147,9 +147,9 @@ export const chrome = {
   category: 'Strategy',
   badges: ['Original file', 'Official signature', 'No changes'],
   strip: { version: 'Version', size: 'Size', format: 'Format', android: 'Android' },
-  formatValue: 'APKS',
+  formatValue: 'XAPK',
   androidValue: '10+',
-  cta: (size: string) => `Download APKS (${size})`,
+  cta: (size: string) => `Download XAPK (${size})`,
   cta2: 'Older APK for Android 7 to 9',
   crumb: 'Original APK',
   toc: [
@@ -183,7 +183,7 @@ export const chrome = {
     faq: 'FAQ',
   },
   whichIntro:
-    'Recent versions of Stick War: Legacy ship as a bundle rather than a single APK: one package that holds the base APK plus the extra parts your phone needs. The file here is an APKS, and it installs exactly the way an XAPK does. Older versions still come as a single APK. Pick the file by your Android version.',
+    'Recent versions of Stick War: Legacy ship as an XAPK: one package that holds the base APK plus extra parts for your phone type. Older versions still come as a single APK. Pick the file by your Android version.',
   whichAfter:
     'To check your Android version, open <code>Settings &gt; About phone</code>. To check 32-bit or 64-bit, install a free app such as CPU-Z and look at the &ldquo;Kernel Architecture&rdquo; line.',
   subApk: 'Install the APK (Android 7 to 9)',
@@ -192,12 +192,12 @@ export const chrome = {
     'Allow unknown apps: <code>Settings &gt; Apps &gt; Special app access &gt; Install unknown apps</code>, pick your browser and turn on <strong>Allow</strong>.',
     'Open the file from Downloads and tap <strong>Install</strong>.',
   ],
-  subXapk: 'Install the APKS bundle (Android 10 and newer)',
+  subXapk: 'Install the XAPK (Android 10 and newer)',
   xapkSteps: [
-    'Download the APKS file.',
-    'Install a free split-APK installer such as SAI (Split APKs Installer).',
-    'Open the installer, select the APKS file and tap <strong>Install</strong>.',
-    'Open Stick War: Legacy. If the game sends you to Google Play, install it once from Google Play, then use the APKS only for later updates.',
+    'Download the XAPK file.',
+    'Install a free XAPK installer such as SAI (Split APKs Installer) or APKPure.',
+    'Open the installer, select the XAPK file and tap <strong>Install</strong>.',
+    'Open Stick War: Legacy. If the game sends you to Google Play, install it once from Google Play, then use the XAPK only for later updates.',
   ],
   updateNote:
     '<strong>To update:</strong> install the new file over the old one without uninstalling. Your progress stays on the phone.',

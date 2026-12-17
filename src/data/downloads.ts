@@ -31,9 +31,9 @@ export const downloads: DownloadFile[] = [
   {
     slug: 'original',
     version: '2026.1.3480',
-    size: '137 MB',
-    fileName: 'stick-war-legacy-original_2026.1.3480_stickwarlegacy-modapk.id.apks',
-    url: 'https://github.com/imsajid132/Stick-War-Legacy-/releases/download/Stick-War-Legacy-Original-APK/stick-war-legacy-original_2026.1.3480_stickwarlegacy-modapk.id.apks',
+    size: '89 MB',
+    fileName: 'stick-war-legacy-original_2026.1.3480_stickwarlegacy-modapk.id.xapk',
+    url: 'https://github.com/imsajid132/Stick-War-Legacy-/releases/download/Stick-War-Legacy-Original-APK/stick-war-legacy-original_2026.1.3480_stickwarlegacy-modapk.id.xapk',
   },
   {
     slug: 'saga',
