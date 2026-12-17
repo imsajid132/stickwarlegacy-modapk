@@ -30,10 +30,10 @@ export const downloads: DownloadFile[] = [
   },
   {
     slug: 'original',
-    version: '2026.1.3056',
-    size: '132 MB',
-    fileName: 'stick-war-legacy-2026-1-3056.xapk',
-    url: 'https://github.com/imsajid132/Stick-War-Legacy-/releases/download/Stick-War-Legacy-Original-APK/stick-war-legacy-2026-1-3056.xapk',
+    version: '2026.1.3480',
+    size: '89 MB',
+    fileName: 'stick-war-legacy-2026-1-3480.apkm',
+    url: 'https://github.com/imsajid132/Stick-War-Legacy-/releases/download/Stick-War-Legacy-Original-APK/stick-war-legacy-2026-1-3480.apkm',
   },
   {
     slug: 'saga',
