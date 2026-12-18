@@ -7,7 +7,15 @@ const t = ui[localeOf(Astro.url.pathname)];
    backdrop, the Escape key and focus trapping for free — no library, and it
    still shows the pictures if the script never runs. */
 interface Props {
-  shots: { name: string; alt: string; caption?: string; w?: number; h?: number }[];
+  shots: {
+    name: string;
+    alt: string;
+    caption?: string;
+    w?: number;
+    h?: number;
+    /** A link under the caption, for a claim the reader can go and check for themselves. */
+    link?: { href: string; text: string };
+  }[];
   /** One per row on phones; two reads better for the wider landscape shots. */
   cols?: 1 | 2;
 }
@@ -35,7 +43,14 @@ const { shots, cols = 2 } = Astro.props;
           </svg>
         </span>
       </button>
-      {s.caption && <p class="shots__cap">{s.caption}</p>}
+      {(s.caption || s.link) && (
+        <p class="shots__cap">
+          {s.caption}{' '}
+          {s.link && (
+            <a href={s.link.href} target="_blank" rel="noopener">{s.link.text}</a>
+          )}
+        </p>
+      )}
     </li>
   ))}
 </ul>

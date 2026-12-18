@@ -236,7 +236,7 @@ export const olderVersions = {
 
 export const safety = {
   title: 'Is Stick War Legacy Mod APK safe?',
-  body: 'We scan every file on VirusTotal before we upload it. The current version shows 0 detections out of 65 engines.',
+  body: 'We scan every file on VirusTotal before we upload it. The current version shows 0 detections out of 61 engines.',
   after:
     'Mod saves do not sync to Google Play Games, so back up your progress before you switch phones.',
 };
@@ -401,9 +401,13 @@ export const chrome = {
     '<strong>&ldquo;App not installed&rdquo; error:</strong> remove the Play Store version, free up 300 MB of storage and download the file again. If it still fails, pick an older version below.',
   ],
   safetyShot: {
-    alt: 'VirusTotal report for stick-war-legacy-mod_2026.1.3473 showing 0 detections out of 65 engines',
+    alt: 'VirusTotal report for stick-war-legacy-mod_2026.1.3473 showing 0 detections out of 61 engines',
     caption:
-      'VirusTotal: 0 detections out of 65 engines. File 111.74 MB, SHA-256 starting ebae41546b1e6d2a.',
+      'VirusTotal: 0 detections out of 61 engines. File 111.74 MB, SHA-256 starting ebae41546b1e6d2a.',
+    link: {
+      href: 'https://www.virustotal.com/gui/file/ebae41546b1e6d2a3997eaf9680cc4915026aa1ed7346e7753f7f28d95bccab5',
+      text: 'See the report on VirusTotal',
+    },
   },
   dockCta: 'Download',
 };

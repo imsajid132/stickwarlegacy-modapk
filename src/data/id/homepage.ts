@@ -235,7 +235,7 @@ export const olderVersions = {
 
 export const safety = {
   title: 'Apakah Stick War Legacy Mod APK aman?',
-  body: 'Kami memindai setiap file di VirusTotal sebelum mengunggahnya. Versi saat ini menunjukkan 0 deteksi dari 65 mesin pemindai.',
+  body: 'Kami memindai setiap file di VirusTotal sebelum mengunggahnya. Versi saat ini menunjukkan 0 deteksi dari 61 mesin pemindai.',
   after:
     'Simpanan mod tidak tersinkron ke Google Play Games, jadi cadangkan dulu progresmu sebelum berganti ponsel.',
 };
@@ -395,9 +395,13 @@ export const chrome = {
     '<strong>Error &ldquo;Aplikasi tidak terpasang&rdquo;:</strong> hapus versi Play Store, kosongkan 300 MB penyimpanan lalu unduh ulang filenya. Kalau masih gagal, pilih versi lama di bawah.',
   ],
   safetyShot: {
-    alt: 'Laporan VirusTotal untuk stick-war-legacy-mod_2026.1.3473 menunjukkan 0 deteksi dari 65 mesin',
+    alt: 'Laporan VirusTotal untuk stick-war-legacy-mod_2026.1.3473 menunjukkan 0 deteksi dari 61 mesin',
     caption:
-      'VirusTotal: 0 deteksi dari 65 mesin pemindai. File 111,74 MB, SHA-256 berawalan ebae41546b1e6d2a.',
+      'VirusTotal: 0 deteksi dari 61 mesin pemindai. File 111,74 MB, SHA-256 berawalan ebae41546b1e6d2a.',
+    link: {
+      href: 'https://www.virustotal.com/gui/file/ebae41546b1e6d2a3997eaf9680cc4915026aa1ed7346e7753f7f28d95bccab5',
+      text: 'Lihat laporannya di VirusTotal',
+    },
   },
   dockCta: 'Unduh',
 };
