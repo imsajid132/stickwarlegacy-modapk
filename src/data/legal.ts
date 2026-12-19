@@ -315,7 +315,7 @@ export const files: Record<
     rows: [
       ['Mod', 'Mod Menu, Unlimited Gems, Gold and Money, 999 Army'],
       ['Requires', 'Android 7.0+'],
-      ['Virus scan', '0/61 on VirusTotal'],
+      ['Virus scan', '0/65 on VirusTotal'],
     ],
   },
   'mod-menu': {

@@ -302,7 +302,7 @@ export const files: Record<
     rows: [
       ['Mod', 'Mod Menu, Gems Tanpa Batas, Emas dan Uang, 999 Pasukan'],
       ['Membutuhkan', 'Android 7.0+'],
-      ['Pemindaian virus', '0/61 di VirusTotal'],
+      ['Pemindaian virus', '0/65 di VirusTotal'],
     ],
   },
   'mod-menu': {

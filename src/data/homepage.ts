@@ -10,9 +10,9 @@
 export const DOWNLOAD_URL = '/download/';
 
 export const game = {
-  title: 'Stick War Legacy Mod APK v2026.1.3473 (Mod Menu, Unlimited Gems, 999 Army)',
+  title: 'Stick War Legacy Mod APK v2026.1.3480 (Mod Menu, Unlimited Gems, 999 Army)',
   shortTitle: 'Stick War Legacy Mod APK',
-  version: '2026.1.3473',
+  version: '2026.1.3480',
   developer: 'Max Games Studios',
   size: '112 MB',
   updated: '16 December 2026',
@@ -21,7 +21,7 @@ export const game = {
 };
 
 export const quickFacts: { label: string; value: string }[] = [
-  { label: 'Version', value: '2026.1.3473 (latest version)' },
+  { label: 'Version', value: '2026.1.3480 (latest version)' },
   { label: 'Developer', value: 'Max Games Studios' },
   { label: 'Google Play installs', value: '100,000,000+' },
   {
@@ -32,7 +32,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: 'Requires', value: 'Android 7.0 or higher, 2 GB RAM' },
   { label: 'Updated', value: '16 December 2026' },
   { label: 'Works offline', value: 'Yes' },
-  { label: 'Virus scan', value: '0/61 detections on VirusTotal' },
+  { label: 'Virus scan', value: '0/65 detections on VirusTotal' },
 ];
 
 export const lede = [
@@ -49,7 +49,7 @@ export const infoTable: { detail: string; value: string }[] = [
   { detail: 'Developer', value: 'Max Games Studios' },
   { detail: 'Category', value: 'Strategy' },
   { detail: 'First released', value: 'January 31, 2016' },
-  { detail: 'Latest version', value: '2026.1.3473' },
+  { detail: 'Latest version', value: '2026.1.3480' },
   { detail: 'Size', value: '112 MB' },
   { detail: 'Requires', value: 'Android 7.0+, 2 GB RAM' },
   { detail: 'Root required', value: 'No' },
@@ -224,7 +224,7 @@ export const whatsNew: string[] = [
 export const olderVersions = {
   head: ['Version', 'Size', 'Release date'],
   rows: [
-    ['2026.1.3473 (latest)', '112 MB', 'Dec 2026'],
+    ['2026.1.3480 (latest)', '112 MB', 'Dec 2026'],
     ['2026.1.3056', '130 MB', 'Dec 2026'],
     ['2026.1.2874', '199 MB', 'Dec 2026'],
     ['2026.1.2478', '103 MB', 'Nov 2026'],
@@ -236,7 +236,7 @@ export const olderVersions = {
 
 export const safety = {
   title: 'Is Stick War Legacy Mod APK safe?',
-  body: 'We scan every file on VirusTotal before we upload it. The current version shows 0 detections out of 61 engines.',
+  body: 'We scan every file on VirusTotal before we upload it. The current version shows 0 detections out of 65 engines.',
   after:
     'Mod saves do not sync to Google Play Games, so back up your progress before you switch phones.',
 };
@@ -304,21 +304,21 @@ export const faqs: { q: string; a: string; todo?: string }[] = [
  * translation of the whole page and not only of its tables.
  */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod APK v2026.1.3473 (Unlimited Gems)',
+  metaTitle: 'Stick War Legacy Mod APK v2026.1.3480 (Unlimited Gems)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod APK v2026.1.3473 with Mod Menu, unlimited gems, gold and a 999 army cap. Free, offline, no root, tested on a real phone.',
+    'Stick War Legacy Mod APK v2026.1.3480 with Mod Menu, unlimited gems, gold and a 999 army cap. Free, offline, no root, tested on a real phone.',
   category: 'Strategy',
   modLine: 'Mod Menu, Unlimited Gems, Gold and Money, 999 Army, Unlimited Chests',
   badges: { mod: 'Mod', offline: 'Offline', noRoot: 'No root' },
   strip: { version: 'Version', size: 'Size', android: 'Android', scan: 'Virus scan' },
   androidValue: '7.0+',
-  scanValue: '0/61',
+  scanValue: '0/65',
   ctaDownload: (size: string) => `Download APK (${size})`,
   cta2: 'Mod Menu version',
   bandNote: (updated: string) =>
-    `Updated ${updated} · tested on a real phone · 0/61 on VirusTotal`,
+    `Updated ${updated} · tested on a real phone · 0/65 on VirusTotal`,
   toc: [
     { id: 'info', label: 'App info' },
     { id: 'unlocks', label: 'What it unlocks' },
@@ -401,11 +401,11 @@ export const chrome = {
     '<strong>&ldquo;App not installed&rdquo; error:</strong> remove the Play Store version, free up 300 MB of storage and download the file again. If it still fails, pick an older version below.',
   ],
   safetyShot: {
-    alt: 'VirusTotal report for stick-war-legacy-mod_2026.1.3473 showing 0 detections out of 61 engines',
+    alt: 'VirusTotal report for stick-war-legacy-mod_2026.1.3480 showing 0 detections out of 65 engines',
     caption:
-      'VirusTotal: 0 detections out of 61 engines. File 111.74 MB, SHA-256 starting ebae41546b1e6d2a.',
+      'VirusTotal: 0 detections out of 65 engines. File 111.74 MB, SHA-256 starting ffdeddb512c6e564.',
     link: {
-      href: 'https://www.virustotal.com/gui/file/ebae41546b1e6d2a3997eaf9680cc4915026aa1ed7346e7753f7f28d95bccab5',
+      href: 'https://www.virustotal.com/gui/file/ffdeddb512c6e56461ae87953cf3202829ccbba4b8088f996a16a8b9c7dbb5f8',
       text: 'See the report on VirusTotal',
     },
   },
