@@ -93,16 +93,6 @@ const alternates = LOCALES.map((l) => ({
       href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700;800&display=swap"
     />
 
-    <!-- Google AdSense. `async` keeps it off the critical path, so it never
-         holds up the first paint; `is:inline` tells Astro to emit the tag
-         exactly as written instead of bundling it. -->
-    <script
-      is:inline
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6796963336117936"
-      crossorigin="anonymous"
-    ></script>
-
     {
       schema.map((block) => (
         <script
