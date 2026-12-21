@@ -19,7 +19,7 @@ const { items, title = t.onThisPage } = Astro.props;
   <div class="wrap">
   <nav class="toc" aria-label={title}>
     <div class="toc__hd">
-      <h2>{title}</h2>
+      <p class="toc__ttl">{title}</p>
       <span aria-hidden="true"></span>
     </div>
     <ol>
@@ -43,7 +43,19 @@ const { items, title = t.onThisPage } = Astro.props;
   }
 
   .toc__hd { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .toc__hd h2 { font-size: 1.7rem; }
+
+  /* Looks like the h2 it used to be, but it is not one: "On this page" is
+     navigation, and as a heading it took the first and most prominent H2
+     slot under the H1 away from the page's own content. The nav around it
+     carries the same words as its accessible name, so nothing is lost. */
+  .toc__ttl {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+  }
 
   /* A dashed game-menu rule running off to the right of the heading. */
   .toc__hd span {
