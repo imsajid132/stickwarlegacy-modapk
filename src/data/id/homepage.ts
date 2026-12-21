@@ -107,6 +107,34 @@ export const unlocks: {
  * diberikan mod ini. Tiap chip menunjuk ke kartu penjelasannya lewat indeks,
  * jadi mengganti judul kartu tidak diam-diam memutus tautannya.
  */
+/** Lihat catatan di versi Inggris: bagian ini sengaja tidak mencantumkan
+ *  harga atau bonus per skin, karena hal itu berubah antar pembaruan dan
+ *  belum kami verifikasi pada build yang kami sajikan. */
+export const skins = {
+  intro: [
+    'Skin adalah set yang kamu pasang pada unitmu. Sebagian besar membawa perk tempur selain tampilan baru, jadi set yang kamu pakai ikut mengubah jalannya pertempuran. Karena itu orang mencari skin tertentu berdasarkan namanya, bukan sekadar memakai yang diberikan game.',
+    'Di game aslinya satu set dibeli dengan gems di toko, atau keluar dari peti yang kamu buka memakai bintang hasil menamatkan level. Dua-duanya lambat, dan set yang paling diinginkan justru yang paling jauh. Inilah yang diubah mod ini: gems bertambah alih-alih berkurang saat dipakai, dan peti gratis, jadi semua set tersedia sejak pertempuran pertama, bukan setelah berminggu-minggu grinding.',
+  ],
+  namedTitle: 'Skin bernama',
+  named: [
+    'Griffon',
+    'Lunarclops',
+    'Final Boss',
+    'Giant',
+    'Golden King',
+  ],
+  setsTitle: 'Set skin unit',
+  sets: ['Leaf', 'Ice', 'Savage', 'Vamp', 'Lava'],
+  stepsTitle: 'Cara memasangnya',
+  steps: [
+    'Buka game lalu ketuk Skins pada unit yang ingin kamu ubah.',
+    'Pilih satu set dari daftar. Dengan build ini harga gems tidak mengunci apa pun, dan peti terbuka gratis.',
+    'Ketuk Equip. Unit itu memakai set tersebut di semua mode, termasuk Campaign, Tournament dan Endless Deads.',
+  ],
+  note:
+    'Set apa saja yang tersedia, dan berapa harganya, berubah antar pembaruan game. Daftar di atas adalah yang dicari pemain berdasarkan nama; buka tab Skins di gamemu sendiri untuk melihat daftar terbaru dan apa yang diberikan tiap set.',
+};
+
 export const modHighlights: { label: string; unlock: number }[] = [
   { label: 'Mod Menu', unlock: 0 },
   { label: 'Gems Tanpa Batas', unlock: 1 },
@@ -316,6 +344,7 @@ export const chrome = {
   toc: [
     { id: 'info', label: 'Info aplikasi' },
     { id: 'unlocks', label: 'Apa yang dibuka' },
+    { id: 'skins', label: 'Skin' },
     { id: 'which', label: 'Pilih versi yang mana' },
     { id: 'compare', label: 'Asli vs Mod' },
     { id: 'hack', label: 'Apakah ini hack?' },
@@ -336,6 +365,7 @@ export const chrome = {
   h: {
     info: 'Info Stick War Legacy Mod APK',
     unlocks: 'Apa saja yang dibuka Stick War Legacy Mod APK?',
+    skins: 'Skin mod Stick War Legacy: Griffon, Lunarclops dan semua set',
     which: 'Versi mana yang sebaiknya kamu unduh: Mod Menu, VIP atau 99999?',
     compare: 'Stick War Legacy asli vs Mod APK',
     proof: 'Bukti mod-nya jalan',

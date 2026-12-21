@@ -107,6 +107,40 @@ export const unlocks: {
  * points at the unlock card that explains it (by index, so renaming a card
  * cannot silently break the link).
  */
+/**
+ * Skins earn more clicks than anything else on this page: "skin griffon" and
+ * "lunarclops" sit at positions 3 to 7 in Search Console, and they land here,
+ * on one paragraph. This section is that paragraph done properly.
+ *
+ * It names the sets and explains how unlocking works, and deliberately does
+ * not list a cost or a stat bonus per skin: those change between updates and
+ * we have not verified them on the build we serve.
+ */
+export const skins = {
+  intro: [
+    'Skins are the sets you equip on your units. Most of them carry a combat perk as well as a new look, so the set you put on also changes how a battle goes. That is why people hunt for a particular skin by name rather than just taking whatever the game hands them.',
+    'In the normal game a set costs gems in the shop, or comes out of a chest you open with the stars you earn from levels. Either way it is slow, and the sets people want most are the ones furthest away. This is the part the mod changes: gems go up instead of down when you spend them, and chests are free, so every set is available from the first battle rather than after weeks of grinding.',
+  ],
+  namedTitle: 'Named skins',
+  named: [
+    'Griffon',
+    'Lunarclops',
+    'Final Boss',
+    'Giant',
+    'Golden King',
+  ],
+  setsTitle: 'Unit skin sets',
+  sets: ['Leaf', 'Ice', 'Savage', 'Vamp', 'Lava'],
+  stepsTitle: 'How to equip one',
+  steps: [
+    'Open the game and tap Skins on the unit you want to change.',
+    'Pick a set from the list. With this build the gem cost does not lock anything, and chests open for free.',
+    'Tap Equip. The unit keeps that set in every mode, including Campaign, Tournament and Endless Deads.',
+  ],
+  note:
+    'Which sets exist, and what each one costs, moves around between game updates. The list above is what players search for by name; open the Skins tab in your own copy to see the current line-up and what each set gives.',
+};
+
 export const modHighlights: { label: string; unlock: number }[] = [
   { label: 'Mod Menu', unlock: 0 },
   { label: 'Unlimited Gems', unlock: 1 },
@@ -322,6 +356,7 @@ export const chrome = {
   toc: [
     { id: 'info', label: 'App info' },
     { id: 'unlocks', label: 'What it unlocks' },
+    { id: 'skins', label: 'Skins' },
     { id: 'which', label: 'Which version to pick' },
     { id: 'compare', label: 'Original vs Mod' },
     { id: 'hack', label: 'Is it a hack?' },
@@ -342,6 +377,7 @@ export const chrome = {
   h: {
     info: 'Stick War Legacy Mod APK info',
     unlocks: 'What does Stick War Legacy Mod APK unlock?',
+    skins: 'Stick War Legacy mod skins: Griffon, Lunarclops and every set',
     which: 'Which version should you download: Mod Menu, VIP or 99999?',
     compare: 'Stick War Legacy original vs Mod APK',
     proof: 'Mod working proof',

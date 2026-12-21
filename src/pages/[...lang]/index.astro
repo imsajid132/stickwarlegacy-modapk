@@ -26,7 +26,7 @@ import { SITE_NAME, SOCIALS } from '../../data/site.ts';
 /* Destructured into the same names the markup already used, so switching
    language changes nothing below this line. */
 const {
-  game, lede, ledeClosing, infoTable, unlocks, modHighlights,
+  game, lede, ledeClosing, infoTable, unlocks, skins, modHighlights,
   versionPicker, versionPickerNote,
   comparison, hackSection, about, gameModes, units, unitsNote, whatsNew,
   olderVersions, safety, pros, cons, sequel,
@@ -164,6 +164,28 @@ const schema = [
       </div>
     </section>
 
+    <section aria-labelledby="skins">
+      <div class="section-head"><h2 id="skins">{chrome.h.skins}</h2></div>
+      <div class="prose">{skins.intro.map((p) => <p>{p}</p>)}</div>
+
+      <h3 class="sub">{skins.namedTitle}</h3>
+      <ul class="chips skinlist">
+        {skins.named.map((n) => <li class="chip chip--white">{n}</li>)}
+      </ul>
+
+      <h3 class="sub">{skins.setsTitle}</h3>
+      <ul class="chips skinlist">
+        {skins.sets.map((n) => <li class="chip chip--blue">{n}</li>)}
+      </ul>
+
+      <h3 class="sub">{skins.stepsTitle}</h3>
+      <ol class="steps">
+        {skins.steps.map((st) => <li>{st}</li>)}
+      </ol>
+
+      <p class="note">{skins.note}</p>
+    </section>
+
     <section aria-labelledby="which">
       <div class="section-head">
         <h2 id="which">{chrome.h.which}</h2>
@@ -296,6 +318,11 @@ const schema = [
     align-items: start;
   }
 
+  /* .chip's left padding leaves room for an icon these have no need of. */
+  .skinlist { margin: 0.9rem 0 0; }
+  .skinlist .chip { padding-left: 15px; cursor: default; }
+  .skinlist .chip:hover { transform: none; box-shadow: var(--pop-sm); }
+
   @media (min-width: 940px) {
     .lede-row { grid-template-columns: minmax(0, 1fr) 400px; }
   }
@@ -372,7 +399,8 @@ const schema = [
       letter-spacing: 0.03em;
     }
 
-    /* Clear the bar so the last section is not trapped behind it. */
+
+  /* Clear the bar so the last section is not trapped behind it. */
     .body { padding-bottom: 6rem; }
   }
 </style>
