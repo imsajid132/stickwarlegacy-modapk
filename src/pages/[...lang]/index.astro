@@ -21,7 +21,7 @@ import VersionTable from '../../components/VersionTable.astro';
 import Faq from '../../components/Faq.astro';
 import ProsCons from '../../components/ProsCons.astro';
 import { homepage } from '../../data/content.ts';
-import { SITE_NAME } from '../../data/site.ts';
+import { SITE_NAME, SOCIALS } from '../../data/site.ts';
 
 /* Destructured into the same names the markup already used, so switching
    language changes nothing below this line. */
@@ -45,7 +45,12 @@ const schema = [
     name: SITE_NAME,
     url: site,
     inLanguage: LOCALE_TAGS[locale],
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: site },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: site,
+      sameAs: SOCIALS.map((s) => s.href),
+    },
   },
   {
     '@context': 'https://schema.org',

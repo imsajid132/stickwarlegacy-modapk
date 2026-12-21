@@ -31,6 +31,8 @@ export interface Ui {
     blurb: string;
     pages: string;
     about: string;
+    /** Heading over the site's own social profiles. */
+    follow: string;
     trademark: string;
     links: { label: string; href: string }[];
     aboutLinks: { label: string; href: string }[];
@@ -66,6 +68,7 @@ export const ui: Record<Locale, Ui> = {
         'Mod APK downloads, version archives and install guides for Stick War: Legacy. Every file is scanned before it goes up.',
       pages: 'Pages',
       about: 'About',
+      follow: 'Follow',
       trademark:
         'Stick War: Legacy is a trademark of Max Games Studios. This site is not affiliated with or endorsed by Max Games Studios. All game names, icons and trademarks belong to their respective owners.',
       links: [
@@ -114,6 +117,7 @@ export const ui: Record<Locale, Ui> = {
         'Unduhan Mod APK, arsip versi dan panduan pemasangan untuk Stick War: Legacy. Setiap file dipindai sebelum diunggah.',
       pages: 'Halaman',
       about: 'Tentang',
+      follow: 'Ikuti',
       trademark:
         'Stick War: Legacy adalah merek dagang Max Games Studios. Situs ini tidak berafiliasi dengan dan tidak didukung oleh Max Games Studios. Semua nama game, ikon dan merek dagang adalah milik pemiliknya masing-masing.',
       links: [

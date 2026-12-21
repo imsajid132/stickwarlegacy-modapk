@@ -25,3 +25,12 @@ export const ANALYTICS_RETENTION = '';
 export const TEST_PHONE = '';
 
 export const LAST_UPDATED = '10 December 2026';
+
+// The site's own profiles. The footer links them and the homepage's
+// Organization schema lists them as sameAs, which is how Google ties the
+// profiles and the site together as one publisher.
+export const SOCIALS = [
+  { label: 'YouTube', href: 'https://www.youtube.com/@stickwar-legacy-modapk' },
+  { label: 'Instagram', href: 'https://www.instagram.com/stickwarlegacy_modapk/' },
+  { label: 'Pinterest', href: 'https://www.pinterest.com/stickwarlegacy_modapk/' },
+];

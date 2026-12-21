@@ -15,7 +15,7 @@ export const game = {
   version: '2026.1.3480',
   developer: 'Max Games Studios',
   size: '112 MB',
-  updated: '16 December 2026',
+  updated: '20 December 2026',
   intro:
     "Stick War Legacy Mod APK (Unlimited Gems) is the modded version of Max Games Studios' stickman strategy game, first released in January 2016. You lead the Order Empire across Inamorta, mining gold, training Swordwrath, Archidons, Speartons, Magikill and Giants, and destroying enemy statues to capture new territory. You can control any single unit or move your whole army in formation through Classic Campaign, Endless Deads, Tournament and weekly Missions. The mod keeps the original art style and touch controls but removes the slow grind, so you can build any army from the first battle.",
 };
@@ -30,7 +30,7 @@ export const quickFacts: { label: string; value: string }[] = [
   },
   { label: 'Size', value: '112 MB' },
   { label: 'Requires', value: 'Android 7.0 or higher, 2 GB RAM' },
-  { label: 'Updated', value: '16 December 2026' },
+  { label: 'Updated', value: '20 December 2026' },
   { label: 'Works offline', value: 'Yes' },
   { label: 'Virus scan', value: '0/65 detections on VirusTotal' },
 ];

@@ -15,7 +15,7 @@ export const game = {
   version: '2026.1.3480',
   developer: 'Max Games Studios',
   size: '112 MB',
-  updated: '16 Desember 2026',
+  updated: '20 Desember 2026',
   intro:
     'Stick War Legacy Mod APK (Gems Tanpa Batas) adalah versi modifikasi dari game strategi stickman buatan Max Games Studios yang pertama rilis pada Januari 2016. Kamu memimpin Order Empire menjelajahi Inamorta, menambang emas, melatih Swordwrath, Archidon, Spearton, Magikill dan Giant, lalu menghancurkan patung musuh untuk merebut wilayah baru. Kamu bisa mengendalikan satu unit saja atau menggerakkan seluruh pasukan dalam formasi lewat Classic Campaign, Endless Deads, Tournament dan Missions mingguan. Mod ini mempertahankan gaya gambar dan kontrol sentuh aslinya, tetapi menghapus grinding yang lambat, sehingga kamu bisa menyusun pasukan apa pun sejak pertempuran pertama.',
 };
@@ -30,7 +30,7 @@ export const quickFacts: { label: string; value: string }[] = [
   },
   { label: 'Ukuran', value: '112 MB' },
   { label: 'Membutuhkan', value: 'Android 7.0 atau lebih baru, RAM 2 GB' },
-  { label: 'Diperbarui', value: '16 Desember 2026' },
+  { label: 'Diperbarui', value: '20 Desember 2026' },
   { label: 'Bisa offline', value: 'Ya' },
   { label: 'Pemindaian virus', value: '0/65 deteksi di VirusTotal' },
 ];
