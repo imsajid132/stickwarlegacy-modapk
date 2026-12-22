@@ -25,8 +25,8 @@ export const downloads: DownloadFile[] = [
     slug: 'mod-menu',
     version: '2026.1.3480',
     size: '89 MB',
-    fileName: 'stick-war-legacy-mod-menu_2026.1.3473_stickwarlegacy-modapk.id.apk',
-    url: 'https://github.com/imsajid132/Stick-War-Legacy-Mod-Menu-APK/releases/download/Stick-War-Legacy-Mod-Menu-APK/stick-war-legacy-mod-menu_2026.1.3473_stickwarlegacy-modapk.id.apk',
+    fileName: 'stick-war-legacy-mod-menu_2026.1.3480_stickwarlegacy-modapk.id.apk',
+    url: 'https://github.com/imsajid132/Stick-War-Legacy-Mod-Menu-APK/releases/download/Stick-War-Legacy-Mod-Menu-APK/stick-war-legacy-mod-menu_2026.1.3480_stickwarlegacy-modapk.id.apk',
   },
   {
     slug: 'original',
