@@ -1,15 +1,15 @@
 export const DOWNLOAD_URL = '/download/mod-menu/';
 
 export const page = {
-  title: 'Stick War Legacy Mod Menu APK v2026.1.3473 (God Mode, One Hit, No Key)',
-  version: '2026.1.3473',
+  title: 'Stick War Legacy Mod Menu APK v2026.1.3480 (God Mode, One Hit, No Key)',
+  version: '2026.1.3480',
   size: '89 MB',
   intro:
     'Download the Stick War Legacy Mod Menu APK and control the game from an in-game panel. Switch God Mode, One Hit, unit spawner, unlimited gems and free shopping on or off during any battle.',
 };
 
 export const facts = [
-  { label: 'Version', value: '2026.1.3473 (latest)' },
+  { label: 'Version', value: '2026.1.3480 (latest)' },
   { label: 'Size', value: '89 MB' },
   { label: 'Requires', value: 'Android 7.1+, 64-bit only' },
   { label: 'Key needed', value: 'No' },
@@ -27,7 +27,7 @@ export const infoTable: [string, string][] = [
   ['App name', 'Stick War: Legacy (Mod Menu)'],
   ['Package name', 'com.maxgames.stickwarlegacy'],
   ['Developer', 'Max Games Studios'],
-  ['Latest version', '2026.1.3473'],
+  ['Latest version', '2026.1.3480'],
   ['Size', '89 MB'],
   ['Requires', 'Android 7.1+, 2 GB RAM'],
   ['Architecture', 'arm64-v8a (64-bit only)'],
@@ -145,7 +145,7 @@ export const deviceReqs = {
 export const olderVersions = {
   head: ['Version', 'Size', 'Date'],
   rows: [
-    ['2026.1.3473 (latest)', '89 MB', 'Dec 2026'],
+    ['2026.1.3480 (latest)', '89 MB', 'Dec 2026'],
     ['2026.1.3056', '108 MB', 'Dec 2026'],
     ['2026.1.2874', '199 MB', 'Dec 2026'],
     ['2026.1.1761', '102 MB', 'Nov 2026'],
@@ -213,11 +213,11 @@ export const faqs: { q: string; a: string }[] = [
 /** The wording held in the page template, so the translated page is a
  *  translation of the whole page and not only of its tables. */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3473 (No Key)',
+  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3480 (No Key)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod Menu APK v2026.1.3473: God Mode, One Hit Kill, unit spawner and 20+ options you switch on or off in game. No key needed.',
+    'Stick War Legacy Mod Menu APK v2026.1.3480: God Mode, One Hit Kill, unit spawner and 20+ options you switch on or off in game. No key needed.',
   developer: 'Max Games Studios',
   category: 'Strategy',
   badges: ['God Mode', 'One Hit Kill', 'No Key', '20+ options'],

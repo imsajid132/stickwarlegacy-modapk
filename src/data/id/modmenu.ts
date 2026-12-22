@@ -3,15 +3,15 @@
 export const DOWNLOAD_URL = '/id/download/mod-menu/';
 
 export const page = {
-  title: 'Stick War Legacy Mod Menu APK v2026.1.3473 (God Mode, One Hit, Tanpa Key)',
-  version: '2026.1.3473',
+  title: 'Stick War Legacy Mod Menu APK v2026.1.3480 (God Mode, One Hit, Tanpa Key)',
+  version: '2026.1.3480',
   size: '89 MB',
   intro:
     'Unduh Stick War Legacy Mod Menu APK dan kendalikan game dari panel di dalam permainan. Nyalakan atau matikan God Mode, One Hit, unit spawner, gems tanpa batas dan belanja gratis kapan saja selama bertempur.',
 };
 
 export const facts = [
-  { label: 'Versi', value: '2026.1.3473 (terbaru)' },
+  { label: 'Versi', value: '2026.1.3480 (terbaru)' },
   { label: 'Ukuran', value: '89 MB' },
   { label: 'Membutuhkan', value: 'Android 7.1+, hanya 64-bit' },
   { label: 'Perlu key', value: 'Tidak' },
@@ -29,7 +29,7 @@ export const infoTable: [string, string][] = [
   ['Nama aplikasi', 'Stick War: Legacy (Mod Menu)'],
   ['Nama paket', 'com.maxgames.stickwarlegacy'],
   ['Pengembang', 'Max Games Studios'],
-  ['Versi terbaru', '2026.1.3473'],
+  ['Versi terbaru', '2026.1.3480'],
   ['Ukuran', '89 MB'],
   ['Membutuhkan', 'Android 7.1+, RAM 2 GB'],
   ['Arsitektur', 'arm64-v8a (hanya 64-bit)'],
@@ -142,7 +142,7 @@ export const deviceReqs = {
 export const olderVersions = {
   head: ['Versi', 'Ukuran', 'Tanggal'],
   rows: [
-    ['2026.1.3473 (terbaru)', '89 MB', 'Des 2026'],
+    ['2026.1.3480 (terbaru)', '89 MB', 'Des 2026'],
     ['2026.1.3056', '108 MB', 'Des 2026'],
     ['2026.1.2874', '199 MB', 'Des 2026'],
     ['2026.1.1761', '102 MB', 'Nov 2026'],
@@ -209,11 +209,11 @@ export const faqs: { q: string; a: string }[] = [
 
 /** Kata-kata di templat halaman; bentuknya mengikuti ../modmenu.ts. */
 export const chrome = {
-  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3473 (Tanpa Key)',
+  metaTitle: 'Stick War Legacy Mod Menu APK v2026.1.3480 (Tanpa Key)',
   /* Google shows about 155 characters; the page's own intro ran far
      past that and was cut mid-sentence in the result. */
   metaDescription:
-    'Stick War Legacy Mod Menu APK v2026.1.3473: God Mode, One Hit Kill, unit spawner dan 20+ opsi yang bisa kamu nyalakan di dalam game. Tanpa key.',
+    'Stick War Legacy Mod Menu APK v2026.1.3480: God Mode, One Hit Kill, unit spawner dan 20+ opsi yang bisa kamu nyalakan di dalam game. Tanpa key.',
   developer: 'Max Games Studios',
   category: 'Strategi',
   badges: ['God Mode', 'One Hit Kill', 'Tanpa Key', '20+ opsi'],
