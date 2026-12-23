@@ -108,15 +108,40 @@ const alternates = LOCALES.map((l) => ({
     <main id="main">
       <slot />
     </main>
+    <!-- Adsterra Native Banner, ad unit 33049306 (NativeBanner_1). It sits
+         after the page's own content and before the footer, so it never
+         pushes the article down or covers anything. The code is Adsterra's
+         own, unchanged. -->
+    <div class="wrap ad-native">
+      <script
+        async
+        fetchpriority="high"
+        data-cfasync="false"
+        src="https://bellnewyork.org/21/4827a8c659a17a22c2e6fd31b9454cc4"
+        is:inline></script>
+      <div id="container-4827a8c659a17a22c2e6fd31b9454cc4"></div>
+    </div>
     <Footer />
     <!-- Page-level scripts land here so they stay inside <body>; an is:inline
          script written in a page renders where it sits, which is after
          </html> once the page is wrapped in this layout. -->
     <slot name="scripts" />
+    <!-- Adsterra Social Bar, ad unit 33049305 (SocialBar_1). Adsterra asks for
+         this one right above the closing </body> tag. -->
+    <script
+      data-cfasync="false"
+      src="https://bellnewyork.org/14/d2d179465b4de4135998fabe3f67f8fc"
+      is:inline></script>
   </body>
 </html>
 
 <style>
+  /* Breathing room around the native ad so it reads as its own block
+     rather than part of the article or the footer. */
+  .ad-native {
+    margin: 2.6rem auto 0;
+  }
+
   .skip {
     position: absolute;
     left: -9999px;
